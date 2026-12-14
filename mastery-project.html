@@ -52,6 +52,10 @@
     .case-section .screen-gallery-single {
       margin-block: 1.5rem;
     }
+    .screen-frame.bare { background: none; border: 0; border-radius: 0; box-shadow: none; }
+    .screen-gallery.four-up { grid-template-columns: repeat(4, 1fr); max-width: none; }
+    .screen-gallery-single.small-photo { max-width: 220px; }
+    @media (max-width: 700px) { .screen-gallery.four-up { grid-template-columns: repeat(2, 1fr); grid-auto-flow: row; overflow: visible; } }
   </style>
 </head>
 
@@ -202,7 +206,7 @@
           <figcaption><strong>NFC buddy</strong>A structured check-in menu.</figcaption>
         </figure>
       </div>
-      <div class="screen-gallery-single">
+      <div class="screen-gallery-single small-photo">
         <figure class="screen-card">
           <div class="screen-frame light"><img src="assets/mastery/luna/keychain.webp"
               alt="Yellow crocheted star keychain held by its clip" loading="lazy" decoding="async"></div>
@@ -317,24 +321,12 @@
           <p>Track supplies and set restock reminders. Luna can’t sense what’s in the pouch, so you keep the list.</p>
         </div>
       </div>
-      <div class="screen-gallery three-up">
-        <figure class="screen-card">
-          <div class="screen-frame light"><img src="assets/mastery/luna/hi_kit.webp"
-              alt="Final kit manager screens and refill notification" loading="lazy" decoding="async"></div>
-          <figcaption><strong>My Kit</strong>Checklist and a gentle refill nudge.</figcaption>
-        </figure>
-        <figure class="screen-card">
-          <div class="screen-frame light"><img src="assets/mastery/luna/hi_circle.webp"
-              alt="Final support request and flower letter" loading="lazy" decoding="async"></div>
-          <figcaption><strong>My Circle</strong>A request for support and a flower letter.</figcaption>
-        </figure>
-        <figure class="screen-card">
-          <div class="screen-frame light"><img src="assets/mastery/luna/hi_chat.webp"
-              alt="Final buddy chat conversation" loading="lazy" decoding="async"></div>
-          <figcaption><strong>Buddy Chat</strong>One question at a time, all skippable.</figcaption>
-        </figure>
-      </div>
-      <div class="screen-gallery-single">
+      <div class="screen-gallery four-up"><figure class="screen-card"><div class="screen-frame bare"><img src="assets/mastery/luna/app_home.webp" alt="Luna home screen with care kit summary and next restock reminder" loading="lazy" decoding="async"></div>
+<figcaption><strong>Home</strong>Kit status, reminders, and your circle at a glance.</figcaption></figure><figure class="screen-card"><div class="screen-frame bare"><img src="assets/mastery/luna/app_kit.webp" alt="My Kit screen with pouch illustration and item counts" loading="lazy" decoding="async"></div>
+<figcaption><strong>My Kit</strong>Your own pouch checklist.</figcaption></figure><figure class="screen-card"><div class="screen-frame bare"><img src="assets/mastery/luna/app_circle.webp" alt="My Circle screen listing trusted friends with request support buttons" loading="lazy" decoding="async"></div>
+<figcaption><strong>My Circle</strong>Ask a trusted person for support.</figcaption></figure><figure class="screen-card"><div class="screen-frame bare"><img src="assets/mastery/luna/app_chat.webp" alt="Buddy chat with Mochi and suggested replies" loading="lazy" decoding="async"></div>
+<figcaption><strong>Buddy Chat</strong>Suggested replies keep it low effort.</figcaption></figure></div>
+      <div class="screen-gallery-single small-photo">
         <figure class="screen-card">
           <div class="screen-frame light"><img src="assets/mastery/luna/pouch.webp"
               alt="Round sage green crocheted pouch with a loop handle and NFC tag" loading="lazy" decoding="async">
