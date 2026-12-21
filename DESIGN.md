@@ -1,35 +1,56 @@
-# shrina.ux design guide
+# Shrina’s craft table
 
-The homepage sets the visual direction for the portfolio. Use a warm paper background, dark text, red italic highlights and small details inspired by early desktop computers. Keep the language conversational. Ground research claims in methods, participant counts, evidence and outcomes.
+Research is a craft. Show how a question changed, what people did and which decision followed. Write in Shrina’s voice. Preserve participant counts, team credits, limitations and the distinction between a concept, a tested prototype and a released product.
 
-## Shared styles
+## Materials
 
-Load `css/style.css` first on every page. It defines the palette, fonts, header and footer, buttons, links and project covers.
+`src/layouts/Site.astro` loads `src/styles/style.css` before each page’s styles. The shared palette comes from the craft table identity boards.
 
-| Token | Color | Use |
-| --- | --- | --- |
-| `--paper` | #fcf9f0 | Page background |
-| `--ink` | #282126 | Body text and primary buttons |
-| `--red` | #ae353c | Heading accents, active navigation and focus outlines |
-| `--rule` | #d8cfc3 | Section dividers |
-| `--secondary` | #50484a | Introductions and captions |
-| `--panel` | #f2ecde | Summaries, research notes and hobby details |
-| `--pink`, `--blue`, `--sage` | #ebcdd7, #cadcec, #d8dfbe | Project covers, résumé cards and metrics |
+| Material | CSS variable | Color | Use |
+| --- | --- | --- | --- |
+| Oat paper | `--paper` | #f5f1e0 | Main canvas |
+| Blush felt | `--pink` | #ffd9d8 | Tape, patches, highlights |
+| Cloud gingham | `--blue` | #d9e9fb | Notes, stamps, stitching |
+| Berry jam | `--red` | #68012e | Headings, links, primary actions |
+| Cocoa ink | `--ink` | #451910 | Body text and linework |
+| Moss thread | `--moss` | #565429 | Captions, borders, thread |
 
-Use Outfit for headings and body copy. Wrap a short phrase in a heading with `<em>` for italic Newsreader. Use `.label` for short monospace details. Both variable fonts are served locally with their licenses in `assets/fonts/`.
+- **Borel** gives short greetings and margin notes a handwritten voice. Use `.hand`, six words or fewer, with room above the letters.
+- **Lora** carries the 44, 30 and 22 px heading hierarchy and 18 px case study prose. The homepage headline scales up to 61 px.
+- **Quicksand** carries navigation, buttons, tags, summaries and metadata. Fontsource 5.3.1 Latin WOFF2 files and their Open Font Licenses live in `public/assets/fonts/`.
 
-The site uses static HTML. Keep header links and footers consistent across all nine pages. Mark the current page with `aria-current="page"`. In case studies, mark Work with `aria-current="location"`. The About link points to `index.html#about`.
+## Illustrations and layout
 
-## Page layouts
+Keep linework rounded, slightly uneven and about 2.5 units thick. Use small rotations for paper and taped elements. The shared SVG symbols in `src/assets/craft/doodles.svg` are decorative. Put the actual label in the HTML. Keep the handwritten name plain and mark the active navigation link with a berry dotted line. The four-hole button in `src/assets/craft/button.svg` is the favicon.
 
-- **Home** uses `css/home.css` and the illustration in `assets/desktop.svg`. A primary button leads to selected work. The Coffee Table link sits beside it.
-- **Work** uses `css/archive.css`. Each project in `.work-grid` has a pastel cover, discipline, title, short description and one `.card-link` that extends across the card. Reuse the project’s cover class on the homepage and case study. Keep upcoming projects unlinked.
-- **Case studies** share `css/case-study.css`. Lead with the project name, headline, image and metadata. Use a summary followed by numbered sections. Keep prose in the reading column and allow galleries, findings and metrics to span the wider layout. Galleries scroll horizontally on phones.
-- **Coffee Table** uses `css/coffee-table.css` and `js/coffee-table.js`. Each illustrated object and its matching button share the same `data-hobby`. Preserve keyboard access, pressed states, the live detail panel and reduced motion support.
-- **Contact** uses `css/contact.css` and `assets/mail.svg`. Link to the downloadable Word documents in `assets/` from `#resumes`.
+- **Home** brings together two overlapping Polaroids, ricrac divider, pinboard, gingham About section and striped postcard. About is an anchor in `src/pages/index.astro`.
+- **Work** shares project mascots with the homepage and case covers. Give each article one link and a clear project name. Upcoming work has a label without a link.
+- **Case studies** pair original project images with small illustrated stickers. Keep the reading column quiet. Use a grid-paper margin, a summary note and stitched section breaks. Galleries scroll within the sheet on narrow screens.
+- **Coffee Table** pairs each illustrated object with a matching `data-hobby` button and a story in `src/data/hobbies.ts`. Keep keyboard, pressed-state, live-region and reduced-motion support.
+- **Contact** uses an illustrated stamp and links to the two DOCX files from `#resumes`.
+- **404** uses root-relative assets and navigation so the page works at nested paths.
 
-Check desktop and mobile widths after editing shared components. Verify that local links, images and downloads work and that long titles wrap without clipping.
+## Rendering and media
 
-## Publishing style changes
+GitHub Pages serves the HTML, styles and illustrations directly. Use SVG for the hand-drawn artwork so the strokes stay sharp at any screen density. The hero uses responsive images from `src/assets/photos/`. The bear and chick in `CrochetCrew.astro` use outlines traced for their specific photos. Adjust the paths if either photo changes. Keep the homepage and project archive usable without JavaScript.
 
-After editing CSS or JavaScript, run `python3 _tools/version_assets.py` from the repository root and commit the updated HTML alongside those files. The script uses each file’s content to set its `?v=` value so returning browsers fetch changed styles and scripts. Test the Projects page with a previous release in the browser cache as well as in a fresh session.
+Give gallery images their original pixel dimensions to reserve space before loading. Link the entire frame to the original and keep the magnifier next to the caption. Use lossless WebP for dense tables and text. For photos, use appropriately sized versions with `srcset` and `sizes`.
+
+After replacing a source image listed in `_tools/optimize_images.cjs`, run `npm run images`. Check the reported dimensions against the Astro gallery components and include the generated WebP files in `public/assets/`.
+
+## Development
+
+Use Node 24 and `npm ci` to install the locked dependencies. Run `npm run dev` for local editing.
+
+- Edit page content in `src/pages/` and shared navigation, metadata and footers in `src/layouts/Site.astro`.
+- Edit the pinboard, featured projects and reading order in `src/data/projects.ts`. Each case study uses `src/layouts/CaseStudy.astro` with cover and summary slots.
+- Coffee Table artwork lives in `src/hobbies/`. Only this page loads the interactive script in `src/scripts/coffee-table.ts`.
+- Astro generates versioned filenames for imported styles, scripts and illustrations. Files under `public/` keep their original URLs.
+
+## Publishing
+
+GitHub Pages publishes the root of `main` at `https://shrinatyarla.com/`. Run `npm run build:pages` to check types, build Astro, run the link tests and copy the tested files into the publishing directory. Preview with `npm run preview`.
+
+Commit the generated root HTML, `_astro/`, `assets/`, icons and `CNAME` alongside the source changes. Edit static files in `public/`. The root copies are generated. Keep `.nojekyll` so Pages serves the `_astro/` folder. The copy step retains older files, so remove obsolete files from the publishing directory when retiring a page or download.
+
+The optional workflow template in `_tools/pages.yml.example` is for a future switch to GitHub Actions. Activate it as `.github/workflows/pages.yml` only when Pages uses GitHub Actions as its source.

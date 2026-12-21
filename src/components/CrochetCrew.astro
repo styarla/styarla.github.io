@@ -1,0 +1,46 @@
+---
+import { getImage } from 'astro:assets';
+import bear from '../assets/photos/bear.webp';
+import chick from '../assets/photos/chick.webp';
+
+const [bearPhoto, chickPhoto] = await Promise.all(
+  [bear, chick].map(src => getImage({ src, width: 720, format: 'webp', quality: 84 }))
+);
+---
+<!-- The outlines follow the yarn in the original 3:4 photos. Both use a 960 × 1280 coordinate system. -->
+<svg class="crew" viewBox="0 0 560 420" role="img" aria-label="A blue crochet bear with a cream bow and a yellow crochet chick">
+  <defs>
+    <path id="bear-shape" d="M324 571 Q280 550 290 502 Q292 477 335 459
+      Q365 454 405 506 Q486 464 562 500 Q590 448 622 457 Q665 464 665 505
+      Q668 538 641 555 C659 633 649 690 625 721 Q668 748 660 805
+      Q659 832 628 848 Q645 877 611 905 Q576 923 554 901
+      Q504 924 469 913 Q449 945 413 933 Q378 913 379 873
+      Q331 848 344 796 Q309 806 322 776 Q333 763 368 769
+      C317 731 309 632 324 571Z" />
+    <path id="chick-shape" d="M273 555 Q303 556 319 538 C346 487 425 448 464 423
+      Q489 431 526 454 C581 484 597 496 637 551 Q654 541 672 566
+      Q724 546 727 580 Q725 609 675 617 Q645 624 627 611
+      C646 713 640 751 592 789 Q572 825 542 814 Q441 851 335 813
+      C281 783 258 706 276 618 Q216 638 206 599 Q193 577 217 551
+      Q225 525 273 555Z" />
+    <clipPath id="bear-clip"><use href="#bear-shape" /></clipPath>
+    <clipPath id="chick-clip"><use href="#chick-shape" /></clipPath>
+  </defs>
+  <g transform="translate(156 207) rotate(-7) scale(.56) translate(-477 -696)">
+    <use href="#bear-shape" class="edge" />
+    <image href={bearPhoto.src} width="960" height="1280" clip-path="url(#bear-clip)" />
+  </g>
+  <g transform="translate(400 245) rotate(8) scale(.47) translate(-462 -630)">
+    <use href="#chick-shape" class="edge" />
+    <image href={chickPhoto.src} width="960" height="1280" clip-path="url(#chick-clip)" />
+  </g>
+  <g fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M306 117C290 106 267 86 279 74Q292 62 305 83C315 54 337 69 331 86Q327 99 306 117Z" fill="var(--pink)" />
+    <path d="M38 200l-17-6m22-14-12-14m435-36 13-17m5 36 20-9" />
+  </g>
+</svg>
+
+<style>
+  .crew { display: block; width: 100%; background: var(--blue); }
+  .edge { fill: white; stroke: white; stroke-width: 30px; stroke-linejoin: round; }
+</style>

@@ -1,0 +1,4 @@
+.archive .work-grid { padding: 70px 0 75px; }
+.archive { background: linear-gradient(#f5f1e0b8,#f5f1e0b8), var(--grid); background-size: auto, 24px 24px, 24px 24px; }
+.archive article:nth-child(3n+2)::before { background: var(--gingham) var(--panel); background-size: 14px 14px; }
+.archive article:nth-child(3n)::before { background: var(--dots) var(--pink); background-size: 10px 10px; }

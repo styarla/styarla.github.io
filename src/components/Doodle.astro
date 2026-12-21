@@ -1,0 +1,12 @@
+---
+import sprite from '../assets/craft/doodles.svg?url';
+
+export interface Props {
+  name: 'home' | 'work' | 'about' | 'coffee' | 'contact' | 'bow' | 'stamp'
+    | 'luna' | 'baby' | 'buddy' | 'issho' | 'dearborn' | 'search'
+    | 'interview' | 'notes' | 'pencil' | 'make' | 'test' | 'ribbon';
+  class?: string;
+}
+const { name, class: className = 'doodle' } = Astro.props;
+---
+<svg class={className} aria-hidden="true"><use href={sprite + '#' + name} /></svg>

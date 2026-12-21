@@ -1,0 +1,14 @@
+<svg viewBox="0 0 140 100" xmlns="http://www.w3.org/2000/svg">
+    <path class="icon-cream" d="M10 22 L67 14 L67 90 L10 98 Z" />
+    <path class="icon-cream" d="M130 22 L73 14 L73 90 L130 98 Z" />
+    <path class="icon-red" d="M68 8 L72 8 L72 18 L70 15 L68 18 Z" />
+    <line class="icon-outline-thin" x1="70" y1="12" x2="70" y2="96" />
+    <line class="icon-outline-thin" x1="20" y1="34" x2="57" y2="29" />
+    <line class="icon-outline-thin" x1="20" y1="46" x2="57" y2="42" />
+    <line class="icon-outline-thin" x1="20" y1="58" x2="57" y2="55" />
+    <line class="icon-outline-thin" x1="83" y1="29" x2="120" y2="34" />
+    <line class="icon-outline-thin" x1="83" y1="42" x2="120" y2="46" />
+    <line class="icon-outline-thin" x1="83" y1="55" x2="120" y2="58" />
+    <line class="icon-outline" x1="26" y1="94" x2="116" y2="16" />
+    <path class="icon-outline icon-pink" d="M110 12 L126 6 L118 22 Z" />
+</svg>

@@ -1,0 +1,10 @@
+---
+import Doodle, { type Props as DoodleProps } from './Doodle.astro';
+interface Props { icon: DoodleProps['name']; number: string }
+const { icon, number } = Astro.props;
+---
+<h2 class="section-title">
+  <Doodle name={icon} />
+  <span class="title-num">{number}</span>
+  <slot />
+</h2>

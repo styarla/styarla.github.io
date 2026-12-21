@@ -1,0 +1,407 @@
+---
+import CaseStudy from '../layouts/CaseStudy.astro';
+import { portfolio } from '../data/projects';
+import SectionTitle from '../components/SectionTitle.astro';
+import GalleryImage from '../components/GalleryImage.astro';
+import Doodle from '../components/Doodle.astro';
+---
+<CaseStudy
+  project={portfolio.luna}
+  question="What helps on a painful day?"
+  intro="I started with an idea for a period education app. The people I spoke with already knew what helped. They needed a way to have it close by."
+  disciplines="UX Research · Product Design · Physical + Digital UX"
+  metadata={{
+    "MY ROLE": "Independent UX Researcher & Product Designer, SI 699 Mastery Project",
+    "TIMELINE": "Fall 2026 · Completed",
+    "DELIVERABLES": "Mobile web prototype, NFC care pouch, design system, poster, product video",
+    "METHODS": "Competitive analysis, survey, collaborative interviews, ideation, usability testing",
+  }}
+>
+  <img slot="cover" src="/assets/mastery/luna/app_home.webp" width="780" height="1688" fetchpriority="high" alt="">
+  <Fragment slot="summary">
+    <p>I started with a survey of 50 people and listened to six people in collaborative interviews.</p>
+    <p>People described the gap between knowing what helps and being able to get it on a painful day.</p>
+    <p>I prototyped a crocheted care pouch with an NFC tag, a buddy chat, and a way to reach a trusted circle.</p>
+  </Fragment>
+
+  <section class="case-section" id="scene">
+    <SectionTitle icon="interview" number="01">What I thought people needed</SectionTitle>
+    <p class="case-p">Menstrual pain is often minimized or simply endured. In a PERIOD poll I cited in my concept
+      proposal, <strong>73%</strong> of respondents had felt pressure to tough out period pain and
+      <strong>74%</strong> had heavily downplayed it.</p>
+    <p class="case-p">
+      My first sketch was a library. I imagined opening an app and finding symptoms, ways to ease pain,
+      and sources I could trust.
+    </p>
+    <p class="case-p">
+      <strong>The question that stayed with me</strong> was how someone could get comfort, supplies, or a
+      little company in the middle of a painful day.
+    </p>
+  </section>
+  <section class="case-section" id="research">
+    <SectionTitle icon="notes" number="02">A survey and collaborative interviews</SectionTitle>
+    <div class="solution-grid">
+      <div class="solution-card">
+        <h3>Competitive analysis · 5 products</h3>
+        <p>Reviewed the apps people use around their periods, including Flo, Clue, Eve by Glow, and WHOOP, and how
+          they source health content.</p>
+      </div>
+      <div class="solution-card">
+        <h3>Survey · 50 participants</h3>
+        <p>Asked how people experience and cope with pain, where they look for information, and which relief methods
+          help.</p>
+      </div>
+      <div class="solution-card">
+        <h3>Collaborative interviews · 6 participants</h3>
+        <p>Used sticky-note mapping and collaging to reconstruct the physical, emotional, and situational side of
+          painful days.</p>
+      </div>
+      <div class="solution-card">
+        <h3>Usability testing</h3>
+        <p>Ran task-based walkthroughs of the prototype to check navigation, comprehension, and perceived usefulness.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="case-section" id="findings">
+    <SectionTitle icon="pencil" number="03">The little things people already carry</SectionTitle>
+    <div class="solution-grid">
+      <div class="solution-card">
+        <h3>People already had go-to sources</h3>
+        <p>In the survey, 83% generally knew which information sources worked best for them. Another library would
+          likely duplicate what they had.</p>
+      </div>
+      <div class="solution-card">
+        <h3>Context changes the options</h3>
+        <p>Rest might help, but not in the middle of class or a shift. Pain management also depends on time,
+          resources, and responsibilities.</p>
+      </div>
+      <div class="solution-card">
+        <h3>Preparedness was already a habit</h3>
+        <p>58% of survey participants showed established habits, such as keeping products or relief items to hand.</p>
+      </div>
+      <div class="solution-card">
+        <h3>Feeling supported matters</h3>
+        <p>Interviews pointed to self-compassion, permission to rest, and encouragement from trusted people.</p>
+      </div>
+    </div>
+    <blockquote class="pull-quote">“I cannot stress this enough. It’s like when you surround yourself with the
+      people that like understand and like trust you, it helps a lot.”<cite>— Interview participant</cite>
+    </blockquote>
+    <div class="screen-gallery-single">
+      <GalleryImage
+        src="/assets/mastery/luna/survey.webp"
+        width={1400}
+        height={685}
+        alt="Bar chart of agreement with four statements about confidence, information, talking to close people, and taking breaks during period pain"
+      >
+        <strong>Survey: confidence and comfort</strong>Many people felt able to talk to someone close. Fewer were sure where to find information about easing pain.
+      </GalleryImage>
+    </div>
+    <p class="case-p">These led to three design recommendations: promote self-compassion without adding cognitive
+      load; support people through pain rather than promising to remove it; and shift from an educational app to a
+      support intervention.</p>
+  </section>
+  <section class="case-section" id="v1">
+    <SectionTitle icon="make" number="04">A sunflower, a keychain, a first draft</SectionTitle>
+    <p class="case-p">The first concept had three parts: a <strong>Comfort Zone</strong> of personalized suggestions,
+      a <strong>Digital Buddy</strong> for check-ins and reflections, and a <strong>Trusted Support Circle</strong>
+      with virtual flowers. A plush keychain with an NFC tag was the physical way in.</p>
+    <div class="screen-gallery three-up" tabindex="0" role="group" aria-label="Project images">
+      <GalleryImage
+        src="/assets/mastery/luna/v1c.webp"
+        width={502}
+        height={1015}
+        alt="Low-fidelity screen showing a virtual sunflower sent by Jordan Lee"
+      >
+        <strong>Support</strong>A flower and note from someone trusted.
+      </GalleryImage>
+      <GalleryImage
+        src="/assets/mastery/luna/v1b.webp"
+        width={486}
+        height={997}
+        alt="Low-fidelity Comfort screen with saved remedies and categories"
+      >
+        <strong>Comfort Zone</strong>Saved ideas and browsable categories.
+      </GalleryImage>
+      <GalleryImage
+        src="/assets/mastery/luna/v1a.webp"
+        width={516}
+        height={1014}
+        alt="Low-fidelity buddy screen offering check-in and reflection options"
+      >
+        <strong>NFC buddy</strong>A structured check-in menu.
+      </GalleryImage>
+    </div>
+    <div class="screen-gallery-single small-photo">
+      <GalleryImage
+        src="/assets/mastery/luna/keychain.webp"
+        width={908}
+        height={1210}
+        srcset="/assets/mastery/luna/keychain-540.webp 540w, /assets/mastery/luna/keychain.webp 908w"
+        sizes="260px"
+        alt="Yellow crocheted star keychain held by its clip"
+      >
+        <strong>The plush keychain</strong>An access point and a comforting companion.
+      </GalleryImage>
+    </div>
+  </section>
+  <section class="case-section" id="testing">
+    <SectionTitle icon="test" number="05">What felt like one more task</SectionTitle>
+    <div class="solution-grid">
+      <div class="solution-card">
+        <h3>The keychain went underused</h3>
+        <p>People didn’t open the app through it as often as I expected. Its practical purpose wasn’t obvious.</p>
+      </div>
+      <div class="solution-card">
+        <h3>The check-in felt like a task</h3>
+        <p>The design was concise, but structured questions didn’t feel personal or supportive.</p>
+      </div>
+      <div class="solution-card">
+        <h3>Why come back?</h3>
+        <p>Testing raised a question I had to answer: what would keep someone using this long term?</p>
+      </div>
+    </div>
+    <div class="solution-grid">
+      <div class="solution-card">
+        <h3>Keychain → care pouch</h3>
+        <p>A crocheted pouch holds small essentials and carries the NFC tag and QR code, so it’s useful even without
+          the app.</p>
+      </div>
+      <div class="solution-card">
+        <h3>Form → conversation</h3>
+        <p>Check-ins and reflections became a chat with a buddy, with My Circle one tap away.</p>
+      </div>
+      <div class="solution-card">
+        <h3>Comfort Zone → period kit</h3>
+        <p>A kit list with restock reminders builds on existing habits and gives a reason to return. Comfort Zone
+          moved to later scope.</p>
+      </div>
+    </div>
+    <div class="screen-gallery three-up" tabindex="0" role="group" aria-label="Project images">
+      <GalleryImage
+        src="/assets/mastery/luna/v2a.webp"
+        width={479}
+        height={1008}
+        alt="Low-fidelity care pouch checklist with item status"
+      >
+        <strong>My Kit</strong>A self-managed checklist.
+      </GalleryImage>
+      <GalleryImage
+        src="/assets/mastery/luna/v2b.webp"
+        width={499}
+        height={1003}
+        alt="Low-fidelity flower screen with save and thank-you actions"
+      >
+        <strong>My Garden</strong>Save flowers and say thanks.
+      </GalleryImage>
+      <GalleryImage
+        src="/assets/mastery/luna/v2c.webp"
+        width={492}
+        height={1007}
+        alt="Low-fidelity chat with a buddy and suggested replies"
+      >
+        <strong>Buddy Chat</strong>Suggested replies lower the effort.
+      </GalleryImage>
+    </div>
+  </section>
+  <section class="case-section" id="system">
+    <SectionTitle icon="pencil" number="06">Giving Luna a face</SectionTitle>
+    <p class="case-p">For the final iteration I built a visual identity: Literata for warmth, Quicksand for
+      readability, a plum-led palette, flower motifs, and a chatbot mascot. Onboarding lets people pick an avatar and
+      name their buddy.</p>
+    <img class="luna-logo" src="/assets/mastery/luna/luna-logo.svg" width="178" height="48" alt="Luna">
+    <img class="luna-mascot" src="/assets/mastery/luna/mascot.webp" width="627" height="627"
+      alt="Luna mascot: a smiling orange flower with a headset and purple scarf" loading="lazy">
+    <div class="screen-gallery wide" tabindex="0" role="group" aria-label="Project images">
+      <GalleryImage
+        src="/assets/mastery/luna/type.webp"
+        width={1224}
+        height={792}
+        alt="Luna logo and typography scale"
+      >
+        <strong>Typography</strong>Literata and Quicksand.
+      </GalleryImage>
+      <GalleryImage
+        src="/assets/mastery/luna/colors.webp"
+        width={690}
+        height={500}
+        alt="Luna colour swatches"
+      >
+        <strong>Colour</strong>Primary and secondary palettes.
+      </GalleryImage>
+      <GalleryImage
+        src="/assets/mastery/luna/atoms.webp"
+        width={1224}
+        height={792}
+        alt="Luna icons, chat components, and controls"
+      >
+        <strong>Atoms and chat</strong>Icons, reply bar, and messages.
+      </GalleryImage>
+      <GalleryImage
+        src="/assets/mastery/luna/components.webp"
+        width={1224}
+        height={792}
+        alt="Luna component library"
+      >
+        <strong>Components</strong>Buttons, cards, navigation, and letters.
+      </GalleryImage>
+    </div>
+  </section>
+  <section class="case-section" id="final">
+    <SectionTitle icon="make" number="07">A care pouch and a quiet check-in</SectionTitle>
+    <p class="case-p"><em>When I’m dealing with menstrual pain, I want to notice how I’m feeling and get comfort or
+        support without much effort, so I can feel cared for and less alone while I get through it.</em></p>
+    <div class="solution-grid">
+      <div class="solution-card">
+        <h3>Period care pouch · MVP</h3>
+        <p>Carries essentials. Tap the NFC tag or scan the QR code to open Luna.</p>
+      </div>
+      <div class="solution-card">
+        <h3>Buddy Chat · MVP</h3>
+        <p>Guided check-ins and reflections in a low-effort, nonjudgmental conversation. The buddy doesn’t replace
+          medical advice or people.</p>
+      </div>
+      <div class="solution-card">
+        <h3>My Circle and My Garden · MVP</h3>
+        <p>Ask trusted people for support, receive virtual flowers, and keep them. You choose who is involved and what
+          is shared.</p>
+      </div>
+      <div class="solution-card">
+        <h3>Period Kit Manager · P1</h3>
+        <p>Track supplies and set restock reminders. Luna can’t sense what’s in the pouch, so you keep the list.</p>
+      </div>
+    </div>
+    <div class="screen-gallery four-up" tabindex="0" role="group" aria-label="Project images">
+      <GalleryImage
+        src="/assets/mastery/luna/app_home.webp"
+        width={780}
+        height={1688}
+        alt="Luna home screen with care kit summary and next restock reminder"
+      >
+        <strong>Home</strong>Kit status, reminders, and your circle at a glance.
+      </GalleryImage>
+      <GalleryImage
+        src="/assets/mastery/luna/app_kit.webp"
+        width={780}
+        height={1688}
+        alt="My Kit screen with pouch illustration and item counts"
+      >
+        <strong>My Kit</strong>Your own pouch checklist.
+      </GalleryImage>
+      <GalleryImage
+        src="/assets/mastery/luna/app_circle.webp"
+        width={780}
+        height={1688}
+        alt="My Circle screen listing trusted friends with request support buttons"
+      >
+        <strong>My Circle</strong>Ask a trusted person for support.
+      </GalleryImage>
+      <GalleryImage
+        src="/assets/mastery/luna/app_chat.webp"
+        width={780}
+        height={1688}
+        alt="Buddy chat with Mochi and suggested replies"
+      >
+        <strong>Buddy Chat</strong>Suggested replies keep it low effort.
+      </GalleryImage>
+    </div>
+    <div class="screen-gallery-single small-photo">
+      <GalleryImage
+        src="/assets/mastery/luna/pouch.webp"
+        width={908}
+        height={1210}
+        srcset="/assets/mastery/luna/pouch-540.webp 540w, /assets/mastery/luna/pouch.webp 908w"
+        sizes="260px"
+        alt="Round sage green crocheted pouch with a loop handle and NFC tag"
+      >
+        <strong>The care pouch</strong>Crocheted, with an NFC tag on the front.
+      </GalleryImage>
+    </div>
+    <!-- Product video: add assets/mastery/luna/Luna_ProductVideo.mp4, then uncomment.
+    <video class="luna-video" controls preload="metadata" src="/assets/mastery/luna/Luna_ProductVideo.mp4"></video> -->
+    <p class="case-p"><a class="button" href="https://luna-teal-nu.vercel.app/" target="_blank"
+        rel="noopener">Try the prototype</a> <a class="text-link" href="https://luna-teal-nu.vercel.app/#/buddy"
+        target="_blank" rel="noopener">Open Buddy Chat</a></p>
+  </section>
+  <section class="case-section" id="next">
+    <SectionTitle icon="test" number="08">What I’d measure next</SectionTitle>
+    <p class="case-p">
+      Luna is a finished prototype. It hasn’t been released or clinically validated. I’d like to try
+      putting the pouch in university wellness centers, shops, or online marketplaces. Would someone buy
+      one? What would they pay? Would they know to tap the tag first?
+    </p>
+    <div class="solution-grid">
+      <div class="solution-card">
+        <h3>NFC-to-chat success rate</h3>
+        <p>Does a tap reliably open Buddy Chat?</p>
+      </div>
+      <div class="solution-card">
+        <h3>Check-in completion rate</h3>
+        <p>Is the conversation easy to finish?</p>
+      </div>
+      <div class="solution-card">
+        <h3>My Circle response rate</h3>
+        <p>Do support requests get a reply?</p>
+      </div>
+      <div class="solution-card">
+        <h3>Perceived emotional support</h3>
+        <p>Do people feel acknowledged afterwards?</p>
+      </div>
+    </div>
+    <p class="case-p">Responsible design comes with it: user control over sharing and stored reflections, secure
+      account linking, no unsupported pain-relief claims, and clear guidance on when to seek medical care.</p>
+  </section>
+  <section class="case-section" id="reflection">
+    <SectionTitle icon="ribbon" number="09">What changed my mind</SectionTitle>
+    <div class="commentary-box">
+      <p>I started the term believing better access to information would help people manage pain. Research showed the
+        challenge was more personal: having the flexibility, resources, and support to act on what you already know. I
+        learned that good design doesn’t always introduce new behaviors. Sometimes it makes what people already do
+        easier and more compassionate. Luna won’t make pain disappear. It’s meant to help people feel prepared,
+        understood, and connected, and that idea could extend to chronic illness, allergies, or mental health.</p>
+    </div>
+  </section>
+  <section class="case-section" id="artifacts">
+    <SectionTitle icon="notes" number="10">Inside the project folder</SectionTitle>
+    <div class="screen-gallery-single">
+      <GalleryImage
+        src="/assets/mastery/luna/poster.webp"
+        width={1920}
+        height={1080}
+        alt="Luna project poster: problem, vision, research, and features"
+      >
+        <strong>Project poster</strong>The whole project on one sheet.
+      </GalleryImage>
+    </div>
+    <div class="souvenirs-grid">
+      <a class="souvenir-card" href="/assets/mastery/luna/final-presentation.pdf"
+        target="_blank" rel="noopener"><Doodle name="notes" />
+        <div><strong>Final Presentation</strong>
+          <p>Product presentation · PDF</p>
+        </div>
+      </a>
+      <a class="souvenir-card" href="/assets/mastery/luna/formal-design-proposal.pdf" target="_blank"
+        rel="noopener"><Doodle name="notes" />
+        <div><strong>Formal Design Proposal</strong>
+          <p>SI 699 Milestone 5 · PDF</p>
+        </div>
+      </a>
+      <a class="souvenir-card" href="/assets/mastery/design-proposal.pdf" target="_blank" rel="noopener"><Doodle name="notes" />
+        <div><strong>Early Design Proposal</strong>
+          <p>Milestone 3 · PDF</p>
+        </div>
+      </a>
+      <a class="souvenir-card" href="/assets/mastery/concept-proposal.pdf" target="_blank" rel="noopener"><Doodle name="notes" />
+        <div><strong>Concept Proposal</strong>
+          <p>Where it started · PDF</p>
+        </div>
+      </a>
+      <a class="souvenir-card" href="https://canva.link/2lcuqif95096lm0" target="_blank" rel="noopener"><Doodle name="notes" />
+        <div><strong>Poster</strong>
+          <p>Project poster · Canva</p>
+        </div>
+      </a>
+    </div>
+  </section>
+</CaseStudy>

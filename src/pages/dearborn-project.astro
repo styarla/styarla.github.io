@@ -1,0 +1,248 @@
+---
+import CaseStudy from '../layouts/CaseStudy.astro';
+import { portfolio } from '../data/projects';
+import SectionTitle from '../components/SectionTitle.astro';
+import GalleryImage from '../components/GalleryImage.astro';
+import Doodle from '../components/Doodle.astro';
+---
+<CaseStudy
+  project={portfolio.dearborn}
+  question="Can I pay my bill here?"
+  intro="Dearborn had a new website. Our five-person team spent a semester finding out how well it worked for the residents who rely on it, including people using the site in Arabic."
+  disciplines="UX Research · Municipal / Civic UX"
+  metadata={{
+    "MY ROLE": "UX Researcher, Team of 5 (SI 622 course project) — conducted interviews, recruited usability study participants, co-wrote interview & usability test protocols, served as an evaluator in the heuristic evaluation, and presented deliverables at weekly client meetings",
+    "TIMELINE": "January – April 2026",
+    "TEAM": "Myles Williamson, Ashley Day, Shrina Tyarla, Marty Yu, Hanson Hu",
+    "METHODS": "Interaction Mapping, User Interviews, Survey Design, Competitive Analysis, Heuristic Evaluation, Usability Testing",
+  }}
+>
+  <img slot="cover" src="/assets/dearborn/dearborn-personas.png" width="1442" height="810" srcset="/assets/dearborn/dearborn-personas-840.webp 840w, /assets/dearborn/dearborn-personas.webp 1442w" sizes="(max-width: 740px) min(82vw, 405px), min(38vw, 405px)" fetchpriority="high" alt="">
+  <Fragment slot="summary">
+    <p>Could residents find their way through everyday tasks on the redesigned site?</p>
+    <p>We studied the site six ways, from mapping links to watching residents try it.</p>
+    <p>We delivered four findings and practical recommendations to the City of Dearborn.</p>
+  </Fragment>
+
+  <section class="case-section">
+    <SectionTitle icon="interview" number="01">After the relaunch</SectionTitle>
+
+    <p class="case-p">
+      When Dearborn launched its redesigned site in August 2024, the city wanted to know what had changed
+      for people trying to get things done.
+    </p>
+
+    <p class="case-p">
+      We started with everyday errands. Imagine trying to pay a bill on your phone, apply for a permit, or
+      look up emergency information. Where would you start, and how would you know you’d finished?
+    </p>
+
+    <blockquote class="pull-quote">
+      "What needs do Dearborn residents have regarding dearborn.gov, and how does the current website compare to their
+      expectations?"
+      <cite>— our guiding research question</cite>
+    </blockquote>
+  </section>
+
+  <section class="case-section">
+    <SectionTitle icon="notes" number="02">Six ways into the same question</SectionTitle>
+
+    <p class="case-p">
+      Over about two and a half months, we used six methods. Each gave us a different view of where an
+      errand could go sideways.
+    </p>
+
+    <div class="solution-grid">
+      <div class="solution-card">
+        <h3>Feb 8 — Interaction Mapping</h3>
+        <p>Explored and documented the website's existing layout and structure before forming any opinions about it.
+        </p>
+      </div>
+      <div class="solution-card">
+        <h3>March 8 — User Interviews</h3>
+        <p>Preliminary interviews to learn the actual needs of the Dearborn community, in their own words.</p>
+      </div>
+      <div class="solution-card">
+        <h3>March 15 — Survey Design</h3>
+        <p>Built an instrument to gather broader data on Dearborn residents and their use of the website.</p>
+      </div>
+      <div class="solution-card">
+        <h3>March 29 — Competitive Analysis</h3>
+        <p>Looked at websites in adjacent fields to find concrete points of comparison and improvement.</p>
+      </div>
+      <div class="solution-card">
+        <h3>April 5 — Heuristic Evaluation</h3>
+        <p>Analyzed the website against established usability industry standards.</p>
+      </div>
+      <div class="solution-card">
+        <h3>April 22 — Usability Testing</h3>
+        <p>Watched real people attempt common tasks on the site and documented exactly where they struggled.</p>
+      </div>
+    </div>
+
+    <p class="case-p">
+      We drew three personas from the research to keep different residents’ needs visible while we
+      compared findings.
+    </p>
+
+    <div class="solution-grid">
+      <div class="solution-card">
+        <h3>Michael Adams — Retiree, 68</h3>
+        <p>Involved with the local community; has online/remote needs due to a physical disability; prioritizes
+          clarity over looks; dislikes confusing errors and tasks with no alternatives.</p>
+      </div>
+      <div class="solution-card">
+        <h3>Amanda Kim — U-M Dearborn Student, 21</h3>
+        <p>Relies heavily on her smartphone; wants all her information in one place; uses government sites mainly for
+          service info, emergency updates, and paying occasional tickets.</p>
+      </div>
+      <div class="solution-card">
+        <h3>Amira Masour — Business Owner, 35</h3>
+        <p>Calendar is often full with appointments and deadlines; wants mobile access for on-the-go needs; wishes
+          taxes and permit requirements could integrate into her existing flow.</p>
+      </div>
+    </div>
+
+    <div class="screen-gallery-single">
+      <GalleryImage
+        src="/assets/dearborn/dearborn-personas.png"
+        width={1442}
+        height={810}
+        srcset="/assets/dearborn/dearborn-personas-840.webp 840w, /assets/dearborn/dearborn-personas.webp 1442w"
+        sizes="(max-width: 740px) 90vw, min(82vw, 850px)"
+        alt="Slide with three personas"
+      >
+        <strong>Dearborn Project Personas</strong>
+      </GalleryImage>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <SectionTitle icon="pencil" number="03">What one session showed us</SectionTitle>
+
+    <p class="case-p">
+      In our one Arabic-language session, going back a page quietly switched the site to English. The
+      language control was missing on some pages, so the participant couldn’t always get back to Arabic.
+      One session gave us a reproducible problem to investigate. We couldn’t tell how often it happened
+      across the city.
+    </p>
+
+    <div class="callout-box warning-box">
+      <span class="callout-icon">⚠️</span>
+      <div>
+        <strong>The Judgment Call:</strong> One session isn't statistically robust on its own. But the severity of
+        what it surfaced — a resident being silently switched out of the language they needed, mid-task — was serious
+        enough that we included it as a full finding rather than a footnote, while being explicit in our limitations
+        about the sample size. Research rigor isn't just about big samples; it's about being honest with your audience
+        about what a finding can and can't support, and still acting on it when the stakes are real.
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <SectionTitle icon="make" number="04">Four changes for the city</SectionTitle>
+
+    <div class="solution-grid">
+      <div class="solution-card">
+        <h3>Finding 1: A Web of External Links</h3>
+        <p><strong>Recommendation:</strong> Open fillable forms/documents in new tabs, with clear signifiers when
+          doing so — standard links can stay in-tab, but a new tab should open when the back button would destroy
+          entered info, or when a user needs the main site's information while filling out a form.</p>
+      </div>
+      <div class="solution-card">
+        <h3>Finding 2: Mobile Experience Falls Short</h3>
+        <p><strong>Recommendation:</strong> Redesign the mobile experience based on user feedback — prioritize a
+          mobile-first layout for the highest-traffic page, reduce scrolling by moving key actions higher and adding
+          in-page navigation to jump to sections, and consider a dedicated City of Dearborn app for the most common
+          resident tasks.</p>
+      </div>
+      <div class="solution-card">
+        <h3>Finding 3: Confusing Language Around Key Functions</h3>
+        <p><strong>Recommendation:</strong> Rewrite navigation labels and page headings in language that matches how
+          residents actually think — consolidate duplicate labels, revise ambiguous ones, test any new label structure
+          with real residents before implementing, and prioritize plain language for frequent tasks like paying bills,
+          applying for permits, and finding emergency information.</p>
+      </div>
+      <div class="solution-card">
+        <h3>Finding 4: Critical Gaps with Foreign Language Support</h3>
+        <p><strong>Recommendation:</strong> Persist the language preference and make the toggle universally accessible
+          — a user's language choice should follow them through their entire session, never resetting on "back," and
+          the toggle should be visible on every page, not select ones.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <SectionTitle icon="test" number="05">What we handed over</SectionTitle>
+
+    <div class="impact-metrics-bar">
+      <div class="metric-card">
+        <span class="metric-number">4</span>
+        <span class="metric-label">Findings, each traceable to specific research methods</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-number">6</span>
+        <span class="metric-label">Research methods triangulated across ~2.5 months</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-number">1</span>
+        <span class="metric-label">Real municipal client — findings delivered as a final report</span>
+      </div>
+    </div>
+
+    <p class="case-p">
+      We sent our recommendations to the city with a note on the limits of our sample. We’d spoken to a
+      small number of residents, and only one usability session took place in Arabic. We suggested a wider
+      survey at government buildings, libraries, and the U-M Dearborn campus, with a digital version on
+      city social channels.
+    </p>
+  </section>
+
+  <section class="case-section">
+    <SectionTitle icon="ribbon" number="06">Working as a team of five</SectionTitle>
+
+    <div class="commentary-box">
+      <p>
+        Working across six methods with a five-person team taught me more about research discipline than any single
+        method could have — every finding in our final report had to name exactly which methods supported it, which
+        meant we couldn't quietly lean on a compelling interview quote if the heuristic evaluation and usability
+        testing didn't back it up too. That habit — citing "supported by" under every claim — is one I want to carry
+        into every research deliverable going forward, portfolio case studies included. Presenting deliverables to the
+        client every week was its own skill separate from the research itself — it meant translating in-progress,
+        sometimes messy findings into something a non-designer stakeholder could follow and trust, on a weekly
+        cadence, not just once at the end.
+      </p>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <SectionTitle icon="notes" number="07">Inside the project folder</SectionTitle>
+
+    <p class="case-p">Here’s what I kept from the process.</p>
+
+    <div class="souvenirs-grid">
+      <a href="https://docs.google.com/presentation/d/1HJ4zD1CCJXC61WCjM3yFHAoWucZ_zaAdv29nxvtv_aQ/edit?usp=sharing"
+        class="souvenir-card">
+        <Doodle name="notes" />
+        <div>
+          <strong>Final Report / Presentation Deck</strong>
+        </div>
+      </a>
+
+      <a href="https://docs.google.com/spreadsheets/d/1FDTfPRT-0B8zoXA3Y6f5l9htGr2w3hwqFqFM0OP6cy4/edit?usp=sharing"
+        class="souvenir-card">
+        <Doodle name="notes" />
+        <div>
+          <strong>Usability Testing Script</strong>
+        </div>
+      </a>
+
+      <a href="/assets/dearborn/Dearborn Resident Survey - Google Forms.pdf" class="souvenir-card">
+        <Doodle name="notes" />
+        <div>
+          <strong>Survey Instrument</strong>
+        </div>
+      </a>
+    </div>
+  </section>
+</CaseStudy>

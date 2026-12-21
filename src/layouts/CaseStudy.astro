@@ -1,0 +1,53 @@
+---
+import Site from './Site.astro';
+import Doodle from '../components/Doodle.astro';
+import { projects, type Project } from '../data/projects';
+import '../styles/case-study.css';
+
+interface Props {
+  project: Project;
+  question: string;
+  intro: string;
+  disciplines: string;
+  status?: string;
+  metadata: Record<string, string>;
+}
+const { project, question, intro, disciplines, status, metadata } = Astro.props;
+const next = projects[projects.indexOf(project) + 1];
+---
+<Site page="case" title={project.name + ' · Case study'} description={project.description}>
+  <section class="case-cover wrap">
+    <div class="case-intro">
+      <div>
+        <p class="hand">{project.name}</p>
+        <h1>{question}</h1>
+        <p class="intro">{intro}</p>
+        <p class="disciplines">{disciplines}</p>
+        {status && <span class="status-banner">{status}</span>}
+      </div>
+      <div class:list={['cover', project.mascot]}>
+        <slot name="cover" />
+        <Doodle class="sticker" name={project.mascot} />
+      </div>
+    </div>
+    <dl class="meta-dossier-grid">
+      {Object.entries(metadata).map(([label, value]) => (
+        <div>
+          <dt class="label">{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+  <div class="case-body" id="case-study">
+    <div class="tldr-box">
+      <h2 class="hand">a few quick notes</h2>
+      <div class="tldr-text"><slot name="summary" /></div>
+    </div>
+    <slot />
+    <div class="case-bottom-nav">
+      <a href="/projects.html" class="text-link">All projects</a>
+      {next?.href && <a href={next.href} class="button">Next up · {next.shortName ?? next.name}</a>}
+    </div>
+  </div>
+</Site>

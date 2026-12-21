@@ -1,0 +1,21 @@
+---
+import Doodle from './Doodle.astro';
+import type { Project } from '../data/projects';
+
+interface Props { project: Project; featured?: boolean }
+const { project, featured } = Astro.props;
+const Heading = featured ? 'h3' : 'h2';
+---
+<article>
+  <div class:list={['patch', project.mascot]}>
+    <Doodle class="mascot" name={project.mascot} />
+  </div>
+  <p class="card-tag">{project.tag}</p>
+  <Heading>{project.title}</Heading>
+  <p>{project.description}</p>
+  {project.href ? (
+    <a class="card-link" href={project.href} aria-label={'Read the ' + project.name + ' case study'}>Read case study</a>
+  ) : (
+    <p class="coming-soon">Coming soon</p>
+  )}
+</article>

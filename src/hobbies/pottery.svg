@@ -1,0 +1,8 @@
+<svg viewBox="0 0 140 100" xmlns="http://www.w3.org/2000/svg">
+    <ellipse class="icon-cream" cx="70" cy="74" rx="52" ry="16" />
+    <ellipse class="icon-outline-thin" cx="70" cy="72" rx="38" ry="9" />
+    <ellipse class="icon-sage" cx="70" cy="48" rx="17" ry="21" />
+    <circle class="icon-sage" cx="70" cy="22" r="12" />
+    <line class="icon-outline" x1="58" y1="58" x2="52" y2="70" />
+    <line class="icon-outline" x1="82" y1="58" x2="88" y2="70" />
+</svg>

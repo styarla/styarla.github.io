@@ -1,0 +1,212 @@
+---
+import CaseStudy from '../layouts/CaseStudy.astro';
+import { portfolio } from '../data/projects';
+import SectionTitle from '../components/SectionTitle.astro';
+import GalleryImage from '../components/GalleryImage.astro';
+import Doodle from '../components/Doodle.astro';
+---
+<CaseStudy
+  project={portfolio.baby}
+  question="Which family needs a call today?"
+  intro="Care managers spend their days piecing together updates from families. I’m studying where an AI suggestion could help and when a person needs to see the whole story."
+  disciplines="UX Research · AI Strategy"
+  status="Research in progress"
+  metadata={{
+    "MY ROLE": "Research Intern (UX Research + Design)",
+    "TIMELINE": "Jul 2026 – Apr 2027 (in progress)",
+    "TEAM SIZE": "Baby2Home research team",
+    "TOOLKIT / METHODS": "Framework Analysis, Semi-Structured Interviews, Thematic Coding, Wireframing",
+  }}
+>
+  <img slot="cover" src="/assets/baby2home/baby2home-comparison.png" width="1728" height="1146" srcset="/assets/baby2home/baby2home-comparison.webp" fetchpriority="high" alt="">
+  <Fragment slot="summary">
+    <p>What should an AI-assisted dashboard show a care manager looking after hundreds of families?</p>
+    <p>I compared clinical registry requirements and designed interview questions around six possible uses of AI.</p>
+    <p>The next design decision is which suggestions earn a place in the wireframe. I want care managers to help make that call.</p>
+  </Fragment>
+
+  <section class="case-section">
+    <SectionTitle icon="interview" number="01">Reading the registry guidelines</SectionTitle>
+
+    <p class="case-p">
+      I went into the literature review looking for gaps in the dashboard. I expected to find a missing
+      field or a view that care managers needed. The AIMS Center and AHRQ already had detailed guidance on
+      the basics of a collaborative care registry.
+    </p>
+
+    <p class="case-p">
+      I laid four sets of papers side by side. They covered collaborative care, registry design, clinical
+      dashboards, and AI in learning health systems. They agreed on the core tasks. I could find little
+      guidance on using AI to prioritize follow-ups, flag disengagement, summarize cases, suggest next
+      steps, balance workloads, or keep a parent and infant together in the same view.
+    </p>
+
+    <blockquote class="pull-quote">
+      "Not what does a CCM registry need — that's already well answered. Where could AI actually extend it, and would care managers trust that?"
+      <cite>— the reframed research question</cite>
+    </blockquote>
+  </section>
+
+  <section class="case-section">
+    <SectionTitle icon="notes" number="02">My five-phase research plan</SectionTitle>
+
+    <p class="case-p"><strong>Phase 1 — Foundation &amp; Framework Analysis</strong> (Jul–Aug 2026)</p>
+    <ul class="rigor-list">
+      <li><strong>Literature review</strong> across four categories: CCM registries, patient registry frameworks (AHRQ), clinical dashboard/HCI design, and AI-supported care management research.</li>
+      <li><strong>Framework analysis</strong> mapping AIMS Center's workflow requirements and AHRQ's structural requirements directly onto Baby2Home, to confirm exactly which AI-related gaps neither framework addresses.</li>
+      <li><strong>Interview protocol design</strong> — a semi-structured guide including a dedicated module that walks care managers through six candidate AI features to gauge trust, desirability, and workflow fit for each.</li>
+    </ul>
+
+    <p class="case-p">
+      Here’s how I planned the next four phases.
+    </p>
+
+    <div class="solution-grid">
+      <div class="solution-card">
+        <h3>Phase 2 — Discovery (Aug–Oct 2026)</h3>
+        <p>Recruiting care managers, clinicians, and therapists across partner sites; one-on-one interviews plus workflow shadowing where possible, testing reactions to the candidate AI features alongside standard workflow questions.</p>
+      </div>
+      <div class="solution-card">
+        <h3>Phase 3 — Synthesis (Oct–Nov 2026)</h3>
+        <p>Consolidating interview findings with the framework analysis into core dashboard requirements, then scoring six candidate AI features on desirability, trust, and workflow fit to select 2–3 to actually design.</p>
+      </div>
+      <div class="solution-card">
+        <h3>Phase 4 — Wireframe Design (Nov–Dec 2026)</h3>
+        <p>Low-fidelity sketches, then iterative wireframes tested specifically for whether the AI features read as clear and trustworthy — not just usable. Final wireframe delivered to Baby2Home stakeholders in December.</p>
+      </div>
+      <div class="solution-card">
+        <h3>Phase 5 — Validation &amp; Dissemination (Jan–Apr 2027)</h3>
+        <p>Usability/heuristic review of the locked wireframe, and manuscript writing framing the AI-integration gap as the paper's contribution.</p>
+      </div>
+    </div>
+
+    <div class="screen-gallery-single">
+      <GalleryImage
+        src="/assets/baby2home/baby2home-comparison.png"
+        width={1728}
+        height={1146}
+        srcset="/assets/baby2home/baby2home-comparison.webp"
+        alt="Comparison of registry dashboard frameworks"
+      >
+        <strong>Literature Review Comparison Sheet</strong>
+      </GalleryImage>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <SectionTitle icon="pencil" number="03">When would you trust a flag?</SectionTitle>
+
+    <p class="case-p">
+      I kept coming back to one small moment. A name moves to the top of a list. What does the care
+      manager need to see before they act on it?
+    </p>
+
+    <div class="callout-box warning-box">
+      <span class="callout-icon">⚠️</span>
+      <div>
+        <strong>The Bet:</strong> Care managers are working in a clinical trust context — recommending the wrong feature, or one that feels like a black box, could actively hurt adoption. So all six candidate features (risk prediction, disengagement prediction, automated summarization, intervention recommendations, workload balancing, and integrated family tracking) get tested for trust and workflow fit before any of them earns a place in the wireframe. Feasibility isn't the bar — trust is. There's also a structural risk I'm designing around: only one formal wireframe feedback cycle is built into the timeline before the December deadline, so recruitment has to move fast enough to hit an August–October interview window.
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <SectionTitle icon="make" number="04">Three ideas for the first sketch</SectionTitle>
+
+    <p class="case-p">
+      I’m working toward one wireframe. It needs to cover the everyday jobs of a care registry and leave
+      room for the AI features care managers find useful.
+    </p>
+
+    <div class="solution-grid">
+      <div class="solution-card">
+        <h3>Leading Candidate: Disengagement Prediction</h3>
+        <p><strong>Pending validation.</strong> Flagging patients at risk of dropping out of collaborative care before it happens.</p>
+      </div>
+      <div class="solution-card">
+        <h3>Leading Candidate: Automated Caseload Summarization</h3>
+        <p><strong>Pending validation.</strong> Reducing the manual overhead of reviewing large caseloads.</p>
+      </div>
+      <div class="solution-card">
+        <h3>Leading Candidate: Risk-Based Prioritization</h3>
+        <p><strong>Pending validation.</strong> Helping care managers triage who needs attention first.</p>
+      </div>
+    </div>
+
+    <p class="case-p">
+      These three ideas are still pencil marks. The interviews in phases two and three will help me decide
+      what belongs on the screen.
+    </p>
+  </section>
+
+  <section class="case-section">
+    <SectionTitle icon="test" number="05">What’s still open</SectionTitle>
+
+    <div class="impact-metrics-bar">
+      <div class="metric-card">
+        <span class="metric-number">5</span>
+        <span class="metric-label">Phases in the research plan</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-number">6</span>
+        <span class="metric-label">Candidate AI features under evaluation</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-number">Dec '26</span>
+        <span class="metric-label">Target for the first wireframe</span>
+      </div>
+    </div>
+
+    <p class="case-p">
+      The literature review and interview guide set up the next question. Which suggestions will care managers want to keep, and which ones will get in their way?
+    </p>
+  </section>
+
+  <section class="case-section">
+    <SectionTitle icon="ribbon" number="06">Making time for feedback</SectionTitle>
+
+    <div class="commentary-box">
+      <p>
+        Structuring five months of research to protect one hard deadline is its own design problem — the plan explicitly pushes validation and writing to after December so they can't quietly eat into design time. Building AI-feature reactions into the interview protocol from day one, rather than testing a finished AI concept later, was a deliberate choice — it means trust and desirability get to shape which features get designed, not just how they look once decided. Something I'm watching for as this continues: whether the "one feedback cycle" constraint ends up being enough, or whether the plan needs to flex there once real wireframes are in front of care managers.
+      </p>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <SectionTitle icon="notes" number="07">Inside the project folder</SectionTitle>
+
+    <p class="case-p">I’ll add more research materials as the study progresses.</p>
+
+    <div class="souvenirs-grid">
+      <a href="/assets/baby2home/Literature Review Sheet - Google Sheets.pdf" class="souvenir-card">
+        <Doodle name="notes" />
+        <div>
+          <strong>Framework Analysis / Comparison Matrix</strong>
+        </div>
+      </a>
+
+      <div class="souvenir-card pending">
+        <Doodle name="notes" />
+        <div>
+          <strong>Interview Findings Report</strong>
+          <p>Available Nov 2026</p>
+        </div>
+      </div>
+
+      <div class="souvenir-card pending">
+        <Doodle name="notes" />
+        <div>
+          <strong>AI-Integrated Dashboard Wireframe</strong>
+          <p>Available Dec 2026</p>
+        </div>
+      </div>
+
+      <div class="souvenir-card pending">
+        <Doodle name="notes" />
+        <div>
+          <strong>Manuscript / Publication Draft</strong>
+          <p>Available Apr 2027</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</CaseStudy>

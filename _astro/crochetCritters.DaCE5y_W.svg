@@ -1,0 +1,18 @@
+<svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg">
+    <path class="icon-line-outline" d="M18 52 q-8 16 2 24" />
+    <path class="icon-line-blue" d="M18 52 q-8 16 2 24" />
+    <path class="icon-line-outline" d="M34 58 q-2 18 8 22" />
+    <path class="icon-line-blue" d="M34 58 q-2 18 8 22" />
+    <path class="icon-line-outline" d="M50 58 q2 18 -8 22" />
+    <path class="icon-line-blue" d="M50 58 q2 18 -8 22" />
+    <circle class="icon-blue" cx="34" cy="34" r="24" />
+    <circle class="icon-dot" cx="25" cy="30" r="3" />
+    <circle class="icon-dot" cx="43" cy="30" r="3" />
+
+    <ellipse class="icon-yellow" cx="118" cy="58" rx="20" ry="18" />
+    <circle class="icon-yellow" cx="124" cy="30" r="14" />
+    <path class="icon-red" d="M136 28 l10 4 l-10 5 Z" />
+    <circle class="icon-dot" cx="127" cy="27" r="2.5" />
+    <ellipse class="icon-white" cx="108" cy="60" rx="9" ry="6"
+        transform="rotate(-15 108 60)" />
+</svg>

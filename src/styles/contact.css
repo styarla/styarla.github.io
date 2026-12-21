@@ -1,0 +1,11 @@
+.awning { margin-top: 25px; }
+.postcard { width: var(--wrap); max-width: 970px; }
+.postcard h1 { margin-bottom: 18px; }
+#resumes { padding: 60px 0; }
+.resume-grid { grid-template-columns: 1fr 1fr; margin-top: 36px; }
+.resume-grid article { padding: clamp(24px,3vw,40px); }
+.resume-grid .doodle { width: 68px; height: 60px; }
+.resume-grid h3 { margin-top: 16px; }
+@media (max-width: 640px) {
+  .resume-grid { grid-template-columns: 1fr; }
+}

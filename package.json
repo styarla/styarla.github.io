@@ -1,0 +1,25 @@
+{
+  "name": "shrinas-craft-table",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "build:pages": "npm run check && npm run build && npm test && node _tools/pages.mjs",
+    "preview": "astro preview",
+    "images": "node _tools/optimize_images.cjs",
+    "test": "node --test _tools/site.test.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.0"
+  }
+}

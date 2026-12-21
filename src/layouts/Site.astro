@@ -1,0 +1,56 @@
+---
+import '../styles/style.css';
+import Doodle from '../components/Doodle.astro';
+import button from '../assets/craft/button.svg?url';
+
+interface Props {
+  title: string;
+  description?: string;
+  page: 'home' | 'work' | 'case' | 'coffee' | 'contact' | '404';
+}
+const { page, title, description } = Astro.props;
+const nav = [
+  { icon: 'home', label: 'Home', href: '/index.html' },
+  { icon: 'work', label: 'Work', href: '/projects.html' },
+  { icon: 'about', label: 'About', href: page === 'home' ? '#about' : '/index.html#about' },
+  { icon: 'coffee', label: 'Coffee Table', href: '/coffee-table.html' },
+  { icon: 'contact', label: 'Contact', href: '/contact.html' },
+] as const;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f1e0" />
+    {description && <meta name="description" content={description} />}
+    {page === '404' && <meta name="robots" content="noindex" />}
+    <title>{title} | Shrina Tyarla</title>
+    <link rel="icon" type="image/svg+xml" href={button} />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=craft" />
+    {['borel', 'lora', 'quicksand'].map(font => (
+      <link rel="preload" href={'/assets/fonts/' + font + '.woff2'} as="font" type="font/woff2" crossorigin="anonymous" />
+    ))}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="logo" href="/index.html" aria-label="Shrina Tyarla home">shrina</a>
+      <nav aria-label="Main">
+        {nav.map(({ icon, href, label }) => (
+          <a href={href} aria-current={page === icon ? 'page' : page === 'case' && icon === 'work' ? 'location' : undefined}>
+            <Doodle name={icon} />{label}
+          </a>
+        ))}
+      </nav>
+    </header>
+    <main id="main" class={page === '404' ? 'wrap page-intro' : undefined}>
+      <slot />
+    </main>
+    <footer>
+      <img src={button} width="27" height="27" alt="" />
+      <span>Made by Shrina Tyarla · 2026</span>
+      <a href="mailto:styarla@umich.edu">styarla@umich.edu</a>
+    </footer>
+  </body>
+</html>

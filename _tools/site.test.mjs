@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import { readFileSync, statSync, readdirSync } from 'node:fs';
+import { test } from 'node:test';
+
+const dist = new URL('../dist/', import.meta.url);
+const pages = new Map(readdirSync(dist)
+  .filter(name => name.endsWith('.html'))
+  .map(name => [name, readFileSync(new URL(name, dist), 'utf8')]));
+
+test('GitHub Pages keeps the custom domain and all existing entry points', () => {
+  assert.equal(readFileSync(new URL('CNAME', dist), 'utf8').trim(), 'shrinatyarla.com');
+  for (const slug of ['index', 'projects', 'coffee-table', 'contact', '404', 'mastery-project',
+    'ai-dashboard-for-b2h', 'issho', 'peer-study-app', 'dearborn-project']) {
+    assert.ok(pages.has(slug + '.html'), 'Missing page ' + slug);
+  }
+});
+
+for (const [name, markup] of pages) {
+  const html = markup.replace(/<!--[\s\S]*?-->/g, '');
+  test(name + ' has working local links, images and styles', () => {
+    const source = new URL(name, dist);
+    const links = Array.from(html.matchAll(/\s(?:href|src)="([^"]+)"/g), match => match[1]);
+    for (const [, srcset] of html.matchAll(/\ssrcset="([^"]+)"/g)) {
+      for (const item of srcset.split(',')) links.push(item.trim().split(/\s/)[0]);
+    }
+    assert.ok(links.length > 0);
+    for (const link of links) {
+      if (/^(?:[a-z]+:|\/\/)/i.test(link)) continue;
+      const target = new URL(link.replace(/^\//, ''), source);
+      const file = target.href.split(/[?#]/)[0];
+      assert.ok(file.startsWith(dist.href) && statSync(new URL(file), { throwIfNoEntry: false })?.isFile(), link);
+      if (target.hash) {
+        const text = readFileSync(new URL(file), 'utf8');
+        assert.ok(text.includes('id="' + decodeURIComponent(target.hash.slice(1)) + '"'), link);
+      }
+    }
+  });
+}
