@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
     journaling: {
       tag: 'daily pages',
       title: 'Journaling',
-      accent: 'var(--muted-red)',
+      accent: 'var(--dusty-pink)',
       text: "Ten minutes with coffee before anyone else is awake, usually just a page of whatever's rattling around — half to-do list, half diary entry I'll be mildly embarrassed by later.",
       fact: "I have eleven finished notebooks and can't bring myself to throw a single one away.",
       icon: '<svg viewBox="0 0 140 100" xmlns="http://www.w3.org/2000/svg"><path class="icon-cream" d="M10 22 L67 14 L67 90 L10 98 Z" /><path class="icon-cream" d="M130 22 L73 14 L73 90 L130 98 Z" /><path class="icon-red" d="M68 8 L72 8 L72 18 L70 15 L68 18 Z" /><line class="icon-outline-thin" x1="70" y1="12" x2="70" y2="96" /><line class="icon-outline-thin" x1="20" y1="34" x2="57" y2="29" /><line class="icon-outline-thin" x1="20" y1="46" x2="57" y2="42" /><line class="icon-outline-thin" x1="20" y1="58" x2="57" y2="55" /><line class="icon-outline-thin" x1="83" y1="29" x2="120" y2="34" /><line class="icon-outline-thin" x1="83" y1="42" x2="120" y2="46" /><line class="icon-outline-thin" x1="83" y1="55" x2="120" y2="58" /><line class="icon-outline" x1="26" y1="94" x2="116" y2="16" /><path class="icon-outline icon-pink" d="M110 12 L126 6 L118 22 Z" /></svg>'
@@ -79,9 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
     triggers.forEach((el) => {
       const isActive = el.dataset.hobby === key;
       el.classList.toggle('is-active', isActive);
-      if (el.classList.contains('hotspot')) {
-        el.setAttribute('aria-pressed', String(isActive));
-      }
+      el.setAttribute('aria-pressed', String(isActive));
     });
   }
 

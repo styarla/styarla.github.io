@@ -1,81 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Case Study: Issho | shrina.ux</title>
 
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A shared virtual apartment where couples, friends, and siblings can keep the little rituals of living together, even across time zones.">
+  <title>Case Study: Issho | shrina.ux</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Newsreader:ital,opsz,wght@1,6..72,500&family=Outfit:wght@300;400;500;600&family=Syne:wght@700;800&family=VT323&display=swap"
-    rel="stylesheet">
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap"
-    rel="stylesheet">
-
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/case-study.css">
 </head>
+
 <body>
+  <header>
+    <a class="logo" href="index.html">shrina<span>.</span>ux</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="projects.html" aria-current="location">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="coffee-table.html">Coffee Table ☕</a>
+    </nav>
+    <a class="button" href="contact.html">Contact</a>
+  </header>
 
-  <div class="grain-overlay"></div>
-
-  <header class="site-header">
-        <a href="index.html" class="logo-link">
-            <div class="logo-text">research<span class="dot">.</span>log</div>
-        </a>
-        <nav class="nav-links">
-            <a href="index.html" class="nav-item">Home</a>
-            <a href="projects.html" class="nav-item active">Work</a>
-            <a href="index.html#about" class="nav-item">About</a>
-            <a href="coffee-table.html" class="nav-item badge-nav">Coffee Table ☕</a>
-            <a href="contact.html" class="nav-item btn-nav">Contact</a>
-        </nav>
-    </header>
-
-  <!-- ==========================================================================
-       SECTION 1: THE COVER
-       ========================================================================== -->
   <section class="case-cover">
-    <div class="case-cover-container">
-
-      <div class="category-badges">
-        <span class="badge-pixel">★ CASE FILE #02 ★</span>
-        <span class="tag-pill tag-interaction">Interaction Design</span>
-        <span class="tag-pill tag-ai">AI Dev</span>
+    <div class="case-intro">
+      <div>
+        <p class="label"><span>✦</span> Issho</p>
+        <h1>A shared apartment for people who love each other <em>from far away.</em></h1>
+        <p class="intro">Issho gives long-distance couples, best friends, spouses, and siblings a private virtual apartment
+          they build and maintain together — turning "miss you" texts into a recurring, low-effort
+          ritual that doesn't need a synced schedule.</p>
+        <p class="disciplines">Interaction Design · AI Dev</p>
       </div>
-
-      <h1 class="case-title">A shared apartment for people who love each other from far away.</h1>
-      <p class="case-one-liner">Issho gives long-distance couples, best friends, spouses, and siblings a private virtual apartment they build and maintain together — turning "miss you" texts into a recurring, low-effort ritual that doesn't need a synced schedule.</p>
-
-      <div class="meta-dossier-grid">
-        <div class="meta-item">
-          <span class="meta-label">MY ROLE</span>
-          <span class="meta-value">Product Designer &amp; Developer</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-label">TIMELINE</span>
-          <span class="meta-value">September 2026 - Present</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-label">TEAM SIZE</span>
-          <span class="meta-value">Me, myself and I</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-label">TOOLKIT / METHODS</span>
-          <span class="meta-value">PRD Authorship, System Design, Figma Make, Content Pipeline Design</span>
-        </div>
-      </div>
-
+      <div class="cover issho"><img src="assets/issho/living-room.webp" alt=""></div>
     </div>
+    <dl class="meta-dossier-grid">
+      <div>
+        <dt class="label">MY ROLE</dt>
+        <dd>Product Designer &amp; Developer</dd>
+      </div>
+      <div>
+        <dt class="label">TIMELINE</dt>
+        <dd>September 2026 - Present</dd>
+      </div>
+      <div>
+        <dt class="label">TEAM SIZE</dt>
+        <dd>Me, myself and I</dd>
+      </div>
+      <div>
+        <dt class="label">TOOLKIT / METHODS</dt>
+        <dd>PRD Authorship, System Design, Figma Make, Content Pipeline Design</dd>
+      </div>
+    </dl>
   </section>
-
-  <!-- Hero media intentionally omitted — to be added later -->
 
   <main class="case-body">
 
@@ -84,20 +65,20 @@
          ========================================================================== -->
     <div class="tldr-box">
       <div class="tldr-header">
-        <span class="tldr-badge">⚡ THE QUICK RECEIPTS (TL;DR)</span>
+        <span class="label">✦ The quick receipts (TL;DR)</span>
       </div>
-      <p class="tldr-text">
-        <strong>The Problem:</strong> Long-distance relationships — romantic, platonic, or family — lose their shared rituals to time zones and the slow fade of novelty, and existing tools don't fit: video calls need scheduling, social media is public, couple apps are either purely romantic or purely functional.<br>
-        <strong>What I Did:</strong> Designed a persistent shared space (an apartment) with async-first interactive activities, mapped a full decoration-to-activity system, and worked it through to a functioning prototype.<br>
-        <strong>Headline Outcome:</strong> A working prototype demonstrating the full core loop — decorate, activate, maintain, remember — validated as a system before any content or engineering scale-up.
-      </p>
+      <div class="tldr-text">
+        <p><strong>The Problem:</strong> Long-distance relationships — romantic, platonic, or family — lose their shared rituals to time zones and the slow fade of novelty, and existing tools don't fit: video calls need scheduling, social media is public, couple apps are either purely romantic or purely functional.</p>
+        <p><strong>What I Did:</strong> Designed a persistent shared space (an apartment) with async-first interactive activities, mapped a full decoration-to-activity system, and worked it through to a functioning prototype.</p>
+        <p><strong>Headline Outcome:</strong> A working prototype demonstrating the full core loop — decorate, activate, maintain, remember — validated as a system before any content or engineering scale-up.</p>
+      </div>
     </div>
 
     <!-- ==========================================================================
          SECTION 3: THE SCENE
          ========================================================================== -->
     <section class="case-section">
-      <h2 class="section-title"><span class="title-num">01.</span> The Scene <span class="sub-title-playful">// "The chat thread that goes quiet"</span></h2>
+      <h2 class="section-title"><span class="title-num">01.</span> The Scene <span class="sub-title-playful">"The chat thread that goes quiet"</span></h2>
 
       <p class="case-p">
         Every long-distance relationship — not just romantic ones — hits the same wall eventually. Time zones make real-time connection genuinely hard to schedule. The novelty of texting and calling fades over months or years apart. And the small rituals that used to hold a relationship together — cooking dinner together, watching a movie, just existing in the same space — quietly disappear without deliberate, effortful planning to replace them.
@@ -116,7 +97,7 @@
          SECTION 4: WHAT I ACTUALLY DID
          ========================================================================== -->
     <section class="case-section">
-      <h2 class="section-title"><span class="title-num">02.</span> What I Actually Did <span class="sub-title-playful">// "Building the system, not just the screens"</span></h2>
+      <h2 class="section-title"><span class="title-num">02.</span> What I Actually Did <span class="sub-title-playful">"Building the system, not just the screens"</span></h2>
 
       <p class="case-p">
         Before any screen got designed, this needed a system — one flexible enough to hold romantic partners, best friends, married couples, and siblings without feeling generic to any of them.
@@ -130,12 +111,12 @@
         <li><strong>Prototype:</strong> built out the core flows — onboarding and pairing, daily use, decoration interaction, task completion, and decorating — as a working prototype to pressure-test the system end to end.</li>
       </ul>
 
-      <div class="media-note">[ decoration → activity matrix diagram goes here ]</div>
+      <!-- [ decoration → activity matrix diagram goes here ] -->
       <p class="case-p">
         The prototype starts where every pair does — onboarding. Two screens from that flow show how the system's flexibility shows up before a single decoration is placed:
       </p>
 
-      <div class="screen-gallery">
+      <div class="screen-gallery" tabindex="0" role="group" aria-label="Project images">
         <figure class="screen-card">
           <div class="screen-frame">
             <img src="assets/issho/onboarding-relationship.webp" width="724" height="1396" loading="lazy" decoding="async"
@@ -170,7 +151,7 @@
          SECTION 5: THE MESSY MIDDLE
          ========================================================================== -->
     <section class="case-section">
-      <h2 class="section-title"><span class="title-num">03.</span> The Messy Middle <span class="sub-title-playful">// "The async promise almost broke itself"</span></h2>
+      <h2 class="section-title"><span class="title-num">03.</span> The Messy Middle <span class="sub-title-playful">"The async promise almost broke itself"</span></h2>
 
       <p class="case-p">
         The entire pitch of Issho is async-first — you shouldn't need to be online at the same time as the other person. But some of the best activity ideas (movie night, a Pictionary-style drawing game) are only really good <em>live</em>. That's a direct contradiction sitting in the middle of the concept, and it surfaced early.
@@ -188,7 +169,7 @@
          SECTION 6: THE FIX
          ========================================================================== -->
     <section class="case-section">
-      <h2 class="section-title"><span class="title-num">04.</span> The Fix <span class="sub-title-playful">// "The system that holds four relationship types at once"</span></h2>
+      <h2 class="section-title"><span class="title-num">04.</span> The Fix <span class="sub-title-playful">"The system that holds four relationship types at once"</span></h2>
 
       <p class="case-p">
         Every core decision traces back to keeping the system flexible without making it feel generic to any one relationship type.
@@ -196,24 +177,24 @@
 
       <div class="solution-grid">
         <div class="solution-card">
-          <h4>Shared Apartment &amp; Rooms</h4>
+          <h3>Shared Apartment &amp; Rooms</h3>
           <p><strong>Backed by:</strong> the need for a persistent "place" instead of a disappearing chat thread. Rooms expand as the relationship "levels up" through use — giving a long-term reason to keep coming back that a chat thread can't offer.</p>
         </div>
         <div class="solution-card">
-          <h4>Interactive Decorations &amp; Activities</h4>
+          <h3>Interactive Decorations &amp; Activities</h3>
           <p><strong>Backed by:</strong> the need to replace vanished rituals (cooking together, movie nights) without requiring deliberate, effortful planning every time. Each decoration is a standing invitation to a small shared moment.</p>
         </div>
         <div class="solution-card">
-          <h4>AI-Assisted Trending Content Pipeline</h4>
+          <h3>AI-Assisted Trending Content Pipeline</h3>
           <p><strong>Backed by:</strong> the "novelty fades" failure mode — static content packs go stale. Designed a lightweight content-ops process (biweekly refresh cadence) that pulls a rotating set of prompts from what's currently trending, layered on top of an evergreen baseline library that always works — so the app doesn't rely on manually authoring every prompt indefinitely.</p>
         </div>
         <div class="solution-card">
-          <h4>Soft, Non-Punishing Neglect Mechanics</h4>
+          <h3>Soft, Non-Punishing Neglect Mechanics</h3>
           <p><strong>Backed by:</strong> the emotional stakes of long-distance relationships specifically. A drooping plant or a dusty room, never a lockout or guilt-driven mechanic — the app is meant to lighten the relationship, not add another thing to feel bad about.</p>
         </div>
       </div>
 
-      <div class="screen-gallery three-up">
+      <div class="screen-gallery three-up" tabindex="0" role="group" aria-label="Project images">
         <figure class="screen-card">
           <div class="screen-frame">
             <img src="assets/issho/home-floor-plan.webp" width="724" height="1396" loading="lazy" decoding="async"
@@ -255,14 +236,14 @@
         <li><strong>A warm, calm visual language:</strong> a muted terracotta, sage, and cream palette with soft, rounded components, deliberately gentle so the app feels like a cozy place rather than a to-do list.</li>
       </ul>
 
-      <div class="media-note">[ still to add: an activity flow (e.g. Movie Night or Craft Table) and the photo wall ]</div>
+      <!-- [ still to add: an activity flow (e.g. Movie Night or Craft Table) and the photo wall ] -->
     </section>
 
     <!-- ==========================================================================
          SECTION 7: DID IT WORK?
          ========================================================================== -->
     <section class="case-section">
-      <h2 class="section-title"><span class="title-num">05.</span> Did It Work? <span class="sub-title-playful">// "The honest scoreboard"</span></h2>
+      <h2 class="section-title"><span class="title-num">05.</span> Did It Work? <span class="sub-title-playful">"The honest scoreboard"</span></h2>
 
       <div class="impact-metrics-bar">
         <div class="metric-card">
@@ -288,7 +269,7 @@
          SECTION 8: BEHIND THE SCENES
          ========================================================================== -->
     <section class="case-section">
-      <h2 class="section-title"><span class="title-num">06.</span> Behind the Scenes <span class="sub-title-playful">// "Director's Commentary"</span></h2>
+      <h2 class="section-title"><span class="title-num">06.</span> Behind the Scenes <span class="sub-title-playful">"Director's Commentary"</span></h2>
 
       <div class="commentary-box">
         <p>
@@ -301,47 +282,41 @@
          SECTION 9: SOUVENIRS
          ========================================================================== -->
     <section class="case-section">
-      <h2 class="section-title"><span class="title-num">07.</span> Souvenirs <span class="sub-title-playful">// "Take one home with you"</span></h2>
+      <h2 class="section-title"><span class="title-num">07.</span> Souvenirs <span class="sub-title-playful">"Take one home with you"</span></h2>
 
-      <p class="case-p">Want to inspect the raw materials? Links to be added:</p>
+      <p class="case-p">Want to inspect the raw materials?</p>
 
       <div class="souvenirs-grid">
-        <a href="https://www.figma.com/make/JidOMrf1By9WwA1cxf7QhM/Issho?fullscreen=1&t=Joj1C2VDLxIQ2AIr-1&code-node-id=0-6" class="souvenir-card pending">
+        <a href="https://www.figma.com/make/JidOMrf1By9WwA1cxf7QhM/Issho?fullscreen=1&t=Joj1C2VDLxIQ2AIr-1&code-node-id=0-6" class="souvenir-card">
           <span class="souvenir-icon">📱</span>
           <div>
             <strong>Working Prototype</strong>
           </div>
-          <span class="arrow">↗</span>
         </a>
 
-        <a href="assets/Issho_PRD.md" class="souvenir-card pending">
+        <a href="assets/Issho_PRD.md" class="souvenir-card">
           <span class="souvenir-icon">📋</span>
           <div>
             <strong>Full Product Requirements Document</strong>
           </div>
-          <span class="arrow">↗</span>
         </a>
 
-        <a href="assets/Issho_Activity_Library.md" class="souvenir-card pending">
+        <a href="assets/Issho_Activity_Library.md" class="souvenir-card">
           <span class="souvenir-icon">🎲</span>
           <div>
             <strong>Activity Library (companion doc)</strong>
           </div>
-          <span class="arrow">↗</span>
         </a>
       </div>
     </section>
 
     <div class="case-bottom-nav">
-      <a href="projects.html" class="btn-primary">← Back to All Projects</a>
-      <a href="peer-study-app.html" class="btn-primary" style="background-color: var(--color-blue); color: var(--color-ink);">Next Project: CBIT Study Buddy ➔</a>
+      <a href="projects.html" class="text-link">All projects</a>
+      <a href="peer-study-app.html" class="button">Next Project: CBIT Study Buddy</a>
     </div>
 
   </main>
 
-  <footer class="site-footer">
-    <p>Case File Closed, Sherlock. Designed &amp; coded with ☕.</p>
-  </footer>
-
+  <footer>© 2026 Designed &amp; researched by Shrina Tyarla</footer>
 </body>
 </html>

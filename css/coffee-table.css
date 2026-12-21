@@ -1,11 +1,9 @@
-/* ==========================================================================
-   COFFEE TABLE PAGE
-   Builds on the design tokens defined in style.css (:root variables,
-   fonts, card/shadow language). Do not redefine --bg-cream etc. here —
-   only add what's new for this page (wood tones + illustration fills).
-   ========================================================================== */
-
 :root {
+  --sunshine-yellow: #ffe699;
+  --dusty-pink: var(--pink);
+  --soft-blue: var(--blue);
+  --sage-green: var(--sage);
+  --muted-red: var(--red);
   --wood-highlight: #C99A72;
   --wood-base: #A9784F;
   --wood-dark: #7C5636;
@@ -24,50 +22,10 @@
   border: 0;
 }
 
-/* --------------------------------------------------------------------
-   1. HERO / INTRO
-   -------------------------------------------------------------------- */
-.coffee-hero {
-  width: 100%;
-  max-width: 1140px;
-  margin: 1rem auto 2.5rem auto;
-  padding: 0 1rem;
-}
-
-.coffee-hero-inner {
-  text-align: center;
-  padding: clamp(2rem, 4vw, 3rem) 1.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  background-color: var(--bg-grid);
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 20px 20px;
-  border: 2px solid var(--text-charcoal);
-  border-radius: 20px;
-  box-shadow: 6px 6px 0px var(--soft-blue);
-}
-
-.coffee-hero-inner .hero-title {
-  max-width: 640px;
-}
-
-.coffee-hero-inner .hero-subtitle {
-  max-width: 560px;
-}
-
-/* --------------------------------------------------------------------
-   2. TABLE FRAME
-   -------------------------------------------------------------------- */
-.table-frame {
-  width: 100%;
-  max-width: 1140px;
-  margin: 0 auto 4rem auto;
-  padding: 0 1rem;
-}
+.coffee-hero { text-align: center; }
+.coffee-hero h1 { font-size: clamp(44px, 6vw, 82px); text-wrap: balance; }
+.coffee-hero .intro { margin-inline: auto; }
+.table-frame { margin: 0 auto 64px; }
 
 .table-wrap {
   position: relative;
@@ -83,11 +41,11 @@
   background-image:
     repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0 2px, transparent 2px 90px),
     linear-gradient(180deg, var(--wood-highlight) 0%, var(--wood-base) 45%, var(--wood-dark) 100%);
-  border: 3px solid var(--text-charcoal);
+  border: 3px solid var(--ink);
   border-radius: 18px;
   box-shadow:
     inset 0 0 50px rgba(0, 0, 0, 0.18),
-    8px 8px 0px var(--dusty-pink);
+    0 10px 22px #30252a1f;
   overflow: visible;
 }
 
@@ -97,7 +55,7 @@
   width: 20px;
   height: 66px;
   background: linear-gradient(180deg, var(--wood-dark), var(--wood-shadow));
-  border: 2px solid var(--text-charcoal);
+  border: 2px solid var(--ink);
   border-radius: 3px;
   z-index: -1;
 }
@@ -217,9 +175,9 @@
   top: -1.7rem;
   left: 50%;
   transform: translateX(-50%) translateY(4px);
-  background: var(--text-charcoal);
+  background: var(--ink);
   color: #fff;
-  font-family: var(--font-pixel);
+  font-family: var(--mono);
   font-size: 0.68rem;
   letter-spacing: 0.02em;
   padding: 0.2rem 0.6rem;
@@ -245,7 +203,7 @@
    -------------------------------------------------------------------- */
 .icon-outline {
   fill: none;
-  stroke: var(--text-charcoal);
+  stroke: var(--ink);
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -253,7 +211,7 @@
 
 .icon-outline-thin {
   fill: none;
-  stroke: var(--text-charcoal);
+  stroke: var(--ink);
   stroke-width: 1.5;
   stroke-linecap: round;
   opacity: 0.45;
@@ -261,7 +219,7 @@
 
 .icon-line-outline {
   fill: none;
-  stroke: var(--text-charcoal);
+  stroke: var(--ink);
   stroke-width: 9;
   stroke-linecap: round;
 }
@@ -275,49 +233,49 @@
 
 .icon-white {
   fill: #ffffff;
-  stroke: var(--text-charcoal);
+  stroke: var(--ink);
   stroke-width: 3;
 }
 
 .icon-cream {
-  fill: var(--bg-cream);
-  stroke: var(--text-charcoal);
+  fill: var(--paper);
+  stroke: var(--ink);
   stroke-width: 3;
 }
 
 .icon-wood {
   fill: var(--wood-base);
-  stroke: var(--text-charcoal);
+  stroke: var(--ink);
   stroke-width: 3;
 }
 
 .icon-wood-hole {
   fill: var(--wood-base);
-  stroke: var(--text-charcoal);
+  stroke: var(--ink);
   stroke-width: 2;
 }
 
 .icon-pink {
   fill: var(--dusty-pink);
-  stroke: var(--text-charcoal);
+  stroke: var(--ink);
   stroke-width: 2.5;
 }
 
 .icon-sage {
   fill: var(--sage-green);
-  stroke: var(--text-charcoal);
+  stroke: var(--ink);
   stroke-width: 2.5;
 }
 
 .icon-blue {
   fill: var(--soft-blue);
-  stroke: var(--text-charcoal);
+  stroke: var(--ink);
   stroke-width: 2.5;
 }
 
 .icon-yellow {
   fill: var(--sunshine-yellow);
-  stroke: var(--text-charcoal);
+  stroke: var(--ink);
   stroke-width: 2.5;
 }
 
@@ -327,7 +285,7 @@
 }
 
 .icon-dot {
-  fill: var(--text-charcoal);
+  fill: var(--ink);
   stroke: none;
 }
 
@@ -347,13 +305,13 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-body);
+  font-family: inherit;
   font-weight: 500;
   font-size: 0.85rem;
   background: #fff;
-  color: var(--text-charcoal);
-  border: 1.5px solid var(--text-charcoal);
-  padding: 0.4rem 0.9rem;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  padding: 0.7rem 1rem;
   border-radius: 20px;
   cursor: pointer;
   transition: transform 0.15s ease, background 0.15s ease;
@@ -365,19 +323,19 @@
   height: 9px;
   border-radius: 50%;
   background: var(--dot);
-  border: 1.3px solid var(--text-charcoal);
+  border: 1.3px solid var(--ink);
   flex-shrink: 0;
 }
 
 .hobby-chip:hover,
 .hobby-chip:focus-visible {
-  background: var(--bg-cream);
+  background: var(--paper);
   transform: translateY(-2px);
 }
 
 .hobby-chip.is-active {
-  background: var(--muted-red);
-  border-color: var(--text-charcoal);
+  background: var(--ink);
+  border-color: var(--ink);
   color: #fff;
 }
 
@@ -390,30 +348,19 @@
 }
 
 .detail-card {
-  --accent: var(--dusty-pink);
-  position: relative;
-  background: #ffffff;
-  border: 2px solid var(--text-charcoal);
-  border-radius: 0 16px 16px 16px;
-  box-shadow: 6px 6px 0px var(--accent);
-  padding: 1.75rem;
-  transition: box-shadow 0.25s ease;
+  --accent: var(--pink);
+  background: var(--panel);
+  border-radius: 16px;
+  padding: clamp(18px, 4vw, 38px);
 }
 
 .detail-tab {
-  position: absolute;
-  top: -30px;
-  left: -2px;
+  display: inline-block;
+  border-radius: 24px;
+  padding: 5px 14px;
+  margin-bottom: 20px;
   background: var(--accent);
-  border: 2px solid var(--text-charcoal);
-  border-bottom: none;
-  border-radius: 8px 8px 0 0;
-  padding: 0.25rem 1rem;
-  font-family: var(--font-pixel);
-  font-size: 0.85rem;
-  font-weight: bold;
-  text-transform: lowercase;
-  transition: background 0.25s ease;
+  font: 600 13px/1.5 var(--mono);
 }
 
 .detail-body-wrap {
@@ -439,25 +386,15 @@
   display: block;
 }
 
-.detail-title {
-  font-family: 'Newsreader', serif;
-  font-weight: 800;
-  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
-  color: var(--text-charcoal);
-  text-transform: lowercase;
-}
-
-.detail-text {
-  font-size: 1rem;
-  line-height: 1.6;
-  color: #444;
-  margin-top: 0.5rem;
-}
-
+.detail-title { font-size: clamp(27px, 3vw, 36px); }
+.detail-text { margin-top: 10px; }
 .detail-fact {
-  font-family: 'Caveat', cursive;
-  font-size: 1.35rem;
-  color: var(--muted-red);
-  margin-top: 0.85rem;
-  line-height: 1.3;
+  font: italic 500 23px/1.25 var(--serif);
+  color: var(--red);
+  margin-top: 16px;
+}
+@media (max-width: 560px) {
+  .detail-body-wrap { flex-direction: column; }
+  .hobby-chip { padding: 10px 12px; }
+  .hotspot-label { display: none; }
 }

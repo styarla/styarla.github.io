@@ -1,76 +1,31 @@
-# 🎨 Design System & Architecture Guidelines — `shrina.ux`
+# shrina.ux design guide
 
-Welcome to the design system and architecture documentation for **`shrina.ux`** — a tactile, Y2K-inspired portfolio and research log for a multi-disciplinary **UX Researcher, AI Product Strategist, and Interaction Designer**.
+The homepage sets the visual direction for the portfolio. Use a warm paper background, dark text, red italic highlights and small details inspired by early desktop computers. Keep the language conversational. Ground research claims in methods, participant counts, evidence and outcomes.
 
----
+## Shared styles
 
-## 1. Design Philosophy & Core Principles
+Load `css/style.css` first on every page. It defines the palette, fonts, header and footer, buttons, links and project covers.
 
-1. **Tactile Editorial Aesthetics (Y2K Meets Digital Dossier)**  
-   The site blends nostalgic early-2000s desktop nostalgia (pixel accents, dashed grid lines, brutalist borders, drop shadows) with modern editorial serif elegance.
-2. **"Story with Receipts" Rigor**  
-   Case studies prioritize process proof over superficial final screens. Every claim is backed by method details, sample sizes, quotes, or quantitative metrics.
-3. **Scannable Hierarchy for Recruiters**  
-   Recruiters and hiring managers spend seconds scanning. Key details (role, timeline, tools, methods, outcomes) are highlighted in upfront meta-grids and badges.
-4. **Authentic, Playful Editorial Tone**  
-   Headers use conversational, playful titles without sacrificing technical substance underneath.
+| Token | Color | Use |
+| --- | --- | --- |
+| `--paper` | #fcf9f0 | Page background |
+| `--ink` | #282126 | Body text and primary buttons |
+| `--red` | #ae353c | Heading accents, active navigation and focus outlines |
+| `--rule` | #d8cfc3 | Section dividers |
+| `--secondary` | #50484a | Introductions and captions |
+| `--panel` | #f2ecde | Summaries, research notes and hobby details |
+| `--pink`, `--blue`, `--sage` | #ebcdd7, #cadcec, #d8dfbe | Project covers, résumé cards and metrics |
 
----
+Use Outfit for headings and body copy. Wrap a short phrase in a heading with `<em>` for italic Newsreader. Use `.label` for short monospace details. Both variable fonts are served locally with their licenses in `assets/fonts/`.
 
-## 2. Color Palette & Theming Variables
+The site uses static HTML. Keep header links and footers consistent across all nine pages. Mark the current page with `aria-current="page"`. In case studies, mark Work with `aria-current="location"`. The About link points to `index.html#about`.
 
-All global styles and variables are maintained in `css/style.css`:
+## Page layouts
 
-| CSS Variable | Hex / Value | Description & Purpose |
-| :--- | :--- | :--- |
-| `--text-charcoal` | `#1E1E1E` | Primary high-contrast text and solid borders |
-| `--bg-cream` | `#FBF8F1` | Soft off-white paper canvas background |
-| `--sage-green` | `#C8D3A3` | Primary accent for UX Research tags & success states |
-| `--soft-blue` | `#B8C0EC` | Secondary accent for AI Strategy & focus highlights |
-| `--dusty-pink` | `#F3C5C5` | Accent color for Interaction Design & primary CTAs |
-| `--muted-red` | `#D9534F` | Pixel badge highlights & numeric step counts |
-| `--grid-line` | `#E2DDD1` | Subdued linear grid lines for background patterns |
+- **Home** uses `css/home.css` and the illustration in `assets/desktop.svg`. A primary button leads to selected work. The Coffee Table link sits beside it.
+- **Work** uses `css/archive.css`. Each project in `.work-grid` has a pastel cover, discipline, title, short description and one `.card-link` that extends across the card. Reuse the project’s cover class on the homepage and case study. Keep upcoming projects unlinked.
+- **Case studies** share `css/case-study.css`. Lead with the project name, headline, image and metadata. Use a summary followed by numbered sections. Keep prose in the reading column and allow galleries, findings and metrics to span the wider layout. Galleries scroll horizontally on phones.
+- **Coffee Table** uses `css/coffee-table.css` and `js/coffee-table.js`. Each illustrated object and its matching button share the same `data-hobby`. Preserve keyboard access, pressed states, the live detail panel and reduced motion support.
+- **Contact** uses `css/contact.css` and `assets/mail.svg`. Link to the downloadable Word documents in `assets/` from `#resumes`.
 
----
-
-## 3. Typography System
-
-The website uses a distinct typographic hierarchy balancing retro digital accents, editorial editorial serifs, clean body copy, and personal handwritten accents.
-
-### Font Families
-* **Primary Editorial Headings:** `Newsreader` (Serif) — used for all `h1`, `h2`, `h3`, card titles, and large metric callouts.
-* **Body Text & Navigation:** `Outfit` (Sans-Serif) — clean, highly readable font for long-form case studies and meta rows.
-* **Monospace / Retro Badges:** `VT323` (Monospace / Pixel) — used for pixel badges, metadata labels (`MY ROLE`, `TIMELINE`), and section tags.
-* **Pull-Quotes & Personal Asides:** `Caveat` (Handwritten Cursive) — reserved strictly for qualitative user quotes or personal commentary (**Max 1 per case study**).
-
----
-
-## 4. Component Library
-
-### Badges & Tags
-* `.badge-pixel` — High-visibility star-bracketed pixel tags (`★ SELECTED CASE STUDIES ★`).
-* `.tag-pill` — Category pills (`.tag-research`, `.tag-ai`, `.tag-ixd`) with distinct accent background colors.
-
-### Cards & Container Patterns
-* `.card-work` — Standard project card featuring offset solid drop-shadows (`box-shadow: 5px 5px 0px var(--text-charcoal)`).
-* `.meta-dossier-grid` — Recruiter-focused metadata row displayed at the top of case studies.
-* `.tldr-box` — High-priority summary card positioned above the fold in case study entries.
-* `.archive-banner` — Grid-backed CTA component connecting the home page to the project archive.
-
-### Buttons
-* `.btn-primary` — Solid tactile buttons with 2px borders, custom background fills (`var(--sage-green)`, `var(--dusty-pink)`), and active hover shifts.
-* `.btn-secondary` — White-backed offset button variant for low-emphasis actions.
-
----
-
-## 5. Page Architecture & File Structure
-
-```text
-├── index.html              # Homepage with Hero, Featured Work, About, & Contact Teaser
-├── projects.html           # Full Project Archive & Filterable Case File Index
-├── case-study-template.html# Standardized "Story with Receipts" Case Study Layout
-├── contact.html            # Contact Form, Direct Touchpoints & Resume Dossier Vault
-├── css/
-│   └── style.css           # Global stylesheet containing root variables & component rules
-└── assets/
-    └── resumes/            # Dedicated PDFs (UX Research, AI Strategy, Interaction Design)
+Check desktop and mobile widths after editing shared components. Verify that local links, images and downloads work and that long titles wrap without clipping.

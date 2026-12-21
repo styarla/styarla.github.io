@@ -1,0 +1,26 @@
+.contact {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 5%;
+  align-items: center;
+}
+.contact img { width: 100%; height: auto; }
+#resumes { border-top: 1px solid var(--rule); padding: 54px 0 72px; }
+.resume-grid {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+.resume-grid article {
+  background: var(--blue);
+  padding: clamp(24px, 3vw, 44px);
+  border-radius: 16px;
+}
+.resume-grid article + article { background: var(--pink); }
+.resume-grid h3 { margin-top: 28px; font-size: clamp(29px, 3vw, 40px); }
+.resume-grid .card-link::before { transform: rotate(135deg); }
+@media (max-width: 740px) {
+  .contact, .resume-grid { grid-template-columns: 1fr; gap: 24px; }
+  .contact img { width: min(68%, 260px); margin: auto; }
+}
