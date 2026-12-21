@@ -29,3 +29,7 @@ The site uses static HTML. Keep header links and footers consistent across all n
 - **Contact** uses `css/contact.css` and `assets/mail.svg`. Link to the downloadable Word documents in `assets/` from `#resumes`.
 
 Check desktop and mobile widths after editing shared components. Verify that local links, images and downloads work and that long titles wrap without clipping.
+
+## Publishing style changes
+
+After editing CSS or JavaScript, run `python3 _tools/version_assets.py` from the repository root and commit the updated HTML alongside those files. The script uses each file’s content to set its `?v=` value so returning browsers fetch changed styles and scripts. Test the Projects page with a previous release in the browser cache as well as in a fresh session.
