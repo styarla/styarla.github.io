@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 736 401">
+  <defs>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+  <rect width="736" height="401" fill="#dcbdae"/>
+  <path filter="url(#blur)" fill="#803641" d="M361 336C317 295 226 232 232 156C239 83 314 71 359 133C405 71 492 92 489 162C487 230 404 300 361 336Z"/>
+</svg>

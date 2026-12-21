@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 460" fill="none" stroke="#451910" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="gingham" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="#fffdf4" stroke="none"/>
+      <path d="M0 5H20M5 0V20" stroke="#f48994" stroke-width="10" opacity=".46" stroke-linecap="butt"/>
+    </pattern>
+    <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#d9e9fb" stroke="none"/>
+      <path d="M0 14V0H14" stroke="#91b6d9" stroke-width="2"/>
+    </pattern>
+    <path id="glint" fill="#ffe399" d="M0-17Q2-2 13 0Q2 2 0 17Q-2 2-13 0Q-2-2 0-17Z"/>
+    <g id="daisy">
+      <path d="M-6-6C-19-32 11-34 6-8C24-30 39-5 11 0C38 2 24 29 6 9C14 33-17 34-6 9C-21 31-40 6-11 1C-39-3-23-28-6-6Z" fill="#fffdf4"/>
+      <circle r="7.5" fill="#f9c266"/>
+    </g>
+  </defs>
+  <ellipse cx="279" cy="407" rx="215" ry="15" stroke="none" fill="#451910" opacity=".08"/>
+  <!-- The back of the tote and its handle -->
+  <path d="M108 195Q134 172 150 178Q295 195 442 172L429 256L110 247Z" fill="#ce7586"/>
+  <path d="M212 201C188 23 283-15 333 39Q374 84 374 202L354 208C354 66 317 17 272 42Q214 72 231 204Z" fill="#f0a0a6"/>
+  <!-- A bunch of daisies -->
+  <g stroke="#565429">
+    <path d="M171 215Q130 165 89 94M166 209Q156 133 134 71M164 218L67 163" stroke-width="5"/>
+    <path d="M128 158Q79 140 78 112Q110 111 128 158ZM138 176Q104 148 75 153Q98 179 138 176ZM154 151Q125 129 133 101Q153 115 154 151ZM153 169Q158 122 184 116Q183 142 153 169Z" fill="#a5b276"/>
+  </g>
+  <use href="#daisy" transform="translate(80 88) rotate(-15) scale(1.05)"/>
+  <use href="#daisy" transform="translate(133 65) rotate(12) scale(.89)"/>
+  <use href="#daisy" transform="translate(64 167) rotate(23) scale(.74)"/>
+  <!-- Field notebook -->
+  <g transform="translate(195 71) rotate(12)">
+    <rect x="6" y="3" width="148" height="179" rx="8" fill="#86a8c9"/>
+    <rect width="148" height="179" rx="8" fill="url(#grid)"/>
+    <path d="M20 1V174" stroke="#6d8caa" stroke-width="2"/>
+    <path d="M-6 13H8M-6 26H8M-6 39H8M-6 52H8M-6 65H8M-6 78H8M-6 91H8M-6 104H8M-6 117H8" stroke-width="4"/>
+    <path d="M36 22L126 21V68L37 69Z" fill="#fffdf4"/>
+    <path d="M48 38H112M49 50L87 51" stroke-width="2.5"/>
+    <path d="M109 46C102 39 93 48 109 58C124 47 115 39 109 46Z" fill="#ff99a4" stroke-width="2"/>
+  </g>
+  <!-- Paintbrushes and pencil -->
+  <g transform="rotate(24 380 180)">
+    <path d="M353 218L344 71H363L367 220Z" fill="#f9c266"/>
+    <path d="M344 72L352 46L363 72Z" fill="#ffebc6"/>
+    <path d="M349 57L352 46L357 57Z" fill="#451910"/>
+    <path d="M375 230L379 67H392L388 228Z" fill="#d27d61"/>
+    <path d="M377 72L376 48C362 35 382 18 380 9C394 24 401 40 393 48V72Z" fill="#9b5650"/>
+    <path d="M376 48H394V75H377ZM377 63H393" fill="#fffdf4"/>
+    <path d="M398 218L410 96L424 98L412 224Z" fill="#a5b276"/>
+    <path d="M410 96L409 65L432 68L425 98Z" fill="#805149"/>
+    <path d="M408 92L428 94L425 113L406 111Z" fill="#d9e9fb"/>
+  </g>
+  <!-- Sage yarn -->
+  <g transform="translate(359 170) rotate(-22)">
+    <circle r="67" fill="#b9c687"/>
+    <path d="M-60-26Q-19-24 13 64M-55-38Q-6-29 24 60M-44-48Q14-30 34 54M-34-55Q27-32 43 48M-23-61Q38-31 51 40M-64-14Q-22-9 0 66M-65-3Q-38 0-14 64M-62 12Q-39 15-27 59M14-33Q28-44 49-40M24-23Q47-38 58-29M31-12Q47-26 62-19M38-3Q49-13 64-9M4-41Q27-55 39-50M-5-51Q13-62 27-59" stroke="#565429" stroke-width="2.5"/>
+  </g>
+  <!-- Side gusset and canvas -->
+  <path d="M394 198L443 172Q432 228 440 281L457 380Q454 398 390 404Z" fill="#d98291"/>
+  <path d="M443 174Q414 195 426 325L405 364L448 387" stroke="#963b52" stroke-width="2.5"/>
+  <path d="M98 184Q238 204 414 185Q405 258 421 370Q427 402 396 404Q260 415 103 402Q76 400 82 370Q102 258 98 184Z" fill="#ffc3c7"/>
+  <path d="M99 207Q243 225 411 207M97 254L111 238M409 272L395 255M88 383Q110 369 122 370M411 388L394 377" stroke="#bb5768" stroke-width="2.4"/>
+  <path d="M100 392Q244 404 395 393M108 198Q247 216 404 198" stroke="#963b52" stroke-width="2" stroke-dasharray="5 6"/>
+  <!-- Front handle -->
+  <path d="M147 228C142 166 128 108 155 63C185 10 255 12 291 61Q327 108 338 225L316 226Q309 117 272 74C236 32 187 45 170 84Q149 127 169 226Z" fill="#ffa4ad"/>
+  <path d="M156 222C147 145 134 38 222 35Q315 31 328 221" stroke="#973249" stroke-dasharray="5 6" stroke-width="2"/>
+  <path d="M148 194L166 195L170 228L149 229ZM316 195L336 194L339 227L317 228Z" fill="#ffafb3"/>
+  <path d="M150 199L166 223M165 200L152 224M319 199L335 223M333 199L320 224" stroke="#9b4455" stroke-width="2"/>
+  <!-- Gingham pocket -->
+  <path d="M186 247Q258 252 330 245L329 334Q329 364 262 378Q189 368 189 340Z" fill="url(#gingham)"/>
+  <path d="M187 264Q262 269 330 262M196 276L198 336Q197 357 262 368Q319 355 320 334L321 276" stroke="#8b3449" stroke-width="2.2" stroke-dasharray="5 5"/>
+  <path d="M258 299C237 271 194 300 258 342C321 303 284 272 258 299Z" fill="#d7607a"/>
+  <path d="M257 310C244 296 230 311 258 328C287 307 267 298 257 310Z" fill="#ffd9d8" stroke-width="2.2"/>
+  <!-- Luna star clipped to the strap -->
+  <circle cx="147" cy="223" r="10" fill="#ffd782"/>
+  <circle cx="147" cy="223" r="5" fill="#fffdf4" stroke-width="2"/>
+  <path d="M147 223Q133 221 129 239L120 252" stroke-width="4"/>
+  <circle cx="126" cy="244" r="6" fill="#ffe399"/>
+  <circle cx="119" cy="254" r="6" fill="#ffbd53"/>
+  <g transform="translate(115 302) rotate(-11)">
+    <path d="M-14-21Q0-65 15-20Q65-21 28 10Q41 52 0 29Q-43 53-28 8Q-64-23-14-21Z" fill="#ffda72"/>
+    <path d="M-11-15Q0-48 11-14Q47-15 21 7Q31 42 0 22Q-32 41-21 6Q-45-17-11-15Z" stroke="#bc792e" stroke-width="2" stroke-dasharray="3 4"/>
+    <path d="M-12-2V2M12-2V2" stroke-width="5"/>
+    <path d="M-4 6Q0 11 4 6" stroke-width="2"/>
+    <path d="M-19 7H-14M14 7H19" stroke="#ef8684" stroke-width="5"/>
+  </g>
+  <!-- A mug and steam -->
+  <path d="M485 347C532 322 531 391 486 390L486 377C516 376 511 345 485 361Z" fill="#99bfd8"/>
+  <path d="M385 336Q386 413 416 414Q481 428 490 390L496 334Z" fill="#c6e2f4"/>
+  <ellipse cx="441" cy="335" rx="55" ry="12" fill="#fffdf4"/>
+  <path d="M397 341Q430 326 485 340Q448 353 397 341Z" fill="#955e46" stroke-width="2"/>
+  <path d="M398 359Q399 384 407 395" stroke="#fffdf4" stroke-width="5"/>
+  <use href="#daisy" transform="translate(443 379) scale(.79)"/>
+  <path d="M429 312C409 287 445 278 427 253M455 310C441 294 466 285 457 269" stroke="#855344" stroke-width="3"/>
+  <use href="#glint" transform="translate(51 237) scale(.83)"/>
+  <use href="#glint" transform="translate(488 192)"/>
+  <use href="#glint" transform="translate(505 161) scale(.53)"/>
+  <path d="M38 319L23 326M42 336L32 348M307 30L313 17M321 40L333 34" stroke="#565429"/>
+</svg>

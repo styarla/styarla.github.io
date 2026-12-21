@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import parcels from '../assets/photos/parcels.webp';
+import sky from '../assets/photos/sky.webp';
+import heart from '../assets/craft/heart.svg?url';
+import shore from '../assets/photos/shore.webp';
+import windowDisplay from '../assets/photos/window.webp';
+import desk from '../assets/photos/workdesk.webp';
+import '../styles/desk.css';
+
+const posters = [
+  { src: parcels, alt: 'Yarn-wrapped gifts by a fireplace video' },
+  { src: sky, alt: 'Sunset over a suspension bridge' },
+  { src: windowDisplay, alt: 'Glass ornaments in a sunny shop window' },
+  { src: shore, alt: 'A wooded cliff beside turquoise water' },
+];
+---
+<section class="studio" aria-label="Introduction">
+  <div class="wall">
+    {posters.map(({ src, alt }) => (
+      <div class="poster">
+        <Image src={src} widths={[180, 360, 540]} sizes="(max-width: 560px) 21vw, (max-width: 960px) 17vw, (max-width: 1760px) 12vw, 212px"
+          quality={82} loading="eager" alt={alt} />
+      </div>
+    ))}
+    <div class="poster heart-print"><img src={heart} width="736" height="401" alt="" /></div>
+  </div>
+  <div class="desk-surface"></div>
+  <div class="desktop">
+    <Image class="objects" src={desk} widths={[900, 1350, 1774]} quality={92} sizes="(max-width: 560px) 185vw, (max-width: 740px) 124vw, (max-width: 960px) 100vw, (max-width: 1760px) 76vw, 1338px"
+      alt="MacBook on my craft table with yarn, stationery, a teddy bear and a cup of coffee" loading="eager" fetchpriority="high" />
+    <div class="screen">
+      <div class="artboard">
+        <p class="hand">hi, i’m Shrina</p>
+        <div class="selection">
+          <h1>Making sense of messy human stuff.</h1>
+          <div class="collaborator" aria-hidden="true">
+            <svg viewBox="0 0 22 24" fill="currentColor" stroke="white" stroke-width="1.6" stroke-linejoin="round">
+              <path d="M1 1 21 14 12 15 7 23Z"/>
+            </svg>
+            <span>Shrina</span>
+          </div>
+        </div>
+        <p class="discipline">UX research &amp; AI strategy</p>
+        <a class="button" href="#work">
+          View my work
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 2v12M3 9l5 5 5-5"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div class="journal" aria-hidden="true">
+      <span>field<br/>notes</span>
+      <svg viewBox="0 0 72 80" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M35 33Q19 61 32 74M28 62Q6 63 7 48Q21 48 28 62ZM29 70Q47 49 55 57Q48 71 29 70Z"/>
+        <path d="M35 22C22 2 50 1 41 21C57 6 66 29 45 28C66 36 44 51 39 34C37 55 14 42 31 31C11 40 9 16 31 26Z" fill="#ffd9d8"/>
+        <circle cx="37" cy="28" r="5" fill="#ffe399"/>
+      </svg>
+    </div>
+  </div>
+</section>

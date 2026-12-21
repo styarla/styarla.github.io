@@ -76,12 +76,8 @@ header, nav, nav a, .actions, footer, .section-heading {
   justify-content: space-between;
 }
 header { padding: 26px 0 18px; gap: 25px; }
-.logo {
-  font: 400 42px/1 var(--pen);
-  padding: 16px 0 0;
-  text-decoration: none;
-}
-@media (min-width: 811px) { .logo { transform: translateY(10px); } }
+.logo { display: grid; place-items: center; min-height: 44px; }
+.logo img { display: block; width: 149px; }
 nav { gap: clamp(24px, 3vw, 49px); }
 nav a {
   color: var(--ink);
@@ -92,9 +88,7 @@ nav a {
   position: relative;
 }
 nav .doodle { width: 28px; height: 28px; stroke-width: 2.1; }
-nav [aria-current], body:has(#about:target) nav a[href="#about"] { color: var(--red); }
-body:has(#about:target) nav [aria-current] { color: var(--ink); }
-body:has(#about:target) nav [aria-current]::after { display: none; }
+nav [aria-current] { color: var(--red); }
 nav a::after {
   content: "";
   position: absolute;
@@ -103,7 +97,7 @@ nav a::after {
   background: radial-gradient(circle, var(--red) 1.6px, transparent 1.9px) center / 7px 4px repeat-x;
   opacity: 0;
 }
-nav [aria-current]::after, body:has(#about:target) nav a[href="#about"]::after { opacity: 1; }
+nav [aria-current]::after { opacity: 1; }
 .text-link::before {
   content: "";
   position: absolute;
@@ -235,7 +229,7 @@ article p { font-size: 16px; line-height: 1.5; }
 @media (max-width: 810px) {
   header { flex-direction: column; padding: 16px 0; gap: 16px; }
   nav { width: 100%; justify-content: space-evenly; }
-  .logo { font-size: 35px; }
+  .logo img { width: 128px; }
   .postcard { grid-template-columns: 1fr 86px; gap: 12px; }
   .stamp { width: 80px; height: 100px; }
 }

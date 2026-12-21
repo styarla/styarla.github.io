@@ -9,9 +9,30 @@ const pages = new Map(readdirSync(dist)
 
 test('GitHub Pages keeps the custom domain and all existing entry points', () => {
   assert.equal(readFileSync(new URL('CNAME', dist), 'utf8').trim(), 'shrinatyarla.com');
-  for (const slug of ['index', 'projects', 'coffee-table', 'contact', '404', 'mastery-project',
+  for (const slug of ['index', 'projects', 'about', 'contact', '404', 'mastery-project',
     'ai-dashboard-for-b2h', 'issho', 'peer-study-app', 'dearborn-project']) {
     assert.ok(pages.has(slug + '.html'), 'Missing page ' + slug);
+  }
+});
+
+test('Navigation uses the supplied wordmark and only the four current destinations', () => {
+  assert.ok(!pages.has('coffee-table.html'));
+  for (const [name, html] of pages) {
+    assert.match(html, /<a class="logo"[^>]*>\s*<img src="[^"]*shrina\.[^"]*\.svg"/, name);
+    const nav = html.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.deepEqual(Array.from(nav.matchAll(/<a href="([^"]+)"/g), m => m[1]),
+      ['/index.html', '/projects.html', '/about.html', '/contact.html'], name);
+    assert.doesNotMatch(html, /coffee-table\.html/);
+  }
+});
+
+test('About has a dedicated navigation link and the homepage keeps its original anchor', () => {
+  assert.match(pages.get('index.html'), /id="about"/);
+  for (const [name, html] of pages) {
+    const nav = html.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    const about = nav?.match(/<a href="\/about\.html"[^>]*>/)?.[0];
+    assert.ok(about, name);
+    assert.equal(about.includes('aria-current="page"'), name === 'about.html', name);
   }
 });
 

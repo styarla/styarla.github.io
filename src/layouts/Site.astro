@@ -1,19 +1,19 @@
 ---
 import '../styles/style.css';
 import Doodle from '../components/Doodle.astro';
+import wordmark from '../assets/craft/shrina.svg?url';
 import button from '../assets/craft/button.svg?url';
 
 interface Props {
   title: string;
   description?: string;
-  page: 'home' | 'work' | 'case' | 'coffee' | 'contact' | '404';
+  page: 'home' | 'work' | 'about' | 'case' | 'contact' | '404';
 }
 const { page, title, description } = Astro.props;
 const nav = [
   { icon: 'home', label: 'Home', href: '/index.html' },
   { icon: 'work', label: 'Work', href: '/projects.html' },
-  { icon: 'about', label: 'About', href: page === 'home' ? '#about' : '/index.html#about' },
-  { icon: 'coffee', label: 'Coffee Table', href: '/coffee-table.html' },
+  { icon: 'about', label: 'About', href: '/about.html' },
   { icon: 'contact', label: 'Contact', href: '/contact.html' },
 ] as const;
 ---
@@ -32,10 +32,12 @@ const nav = [
       <link rel="preload" href={'/assets/fonts/' + font + '.woff2'} as="font" type="font/woff2" crossorigin="anonymous" />
     ))}
   </head>
-  <body>
+  <body class:list={{ home: page === 'home' }}>
     <a class="skip" href="#main">Skip to content</a>
     <header>
-      <a class="logo" href="/index.html" aria-label="Shrina Tyarla home">shrina</a>
+      <a class="logo" href="/index.html" aria-label="Shrina Tyarla home">
+        <img src={wordmark} alt="Shrina" width="149" height="37" />
+      </a>
       <nav aria-label="Main">
         {nav.map(({ icon, href, label }) => (
           <a href={href} aria-current={page === icon ? 'page' : page === 'case' && icon === 'work' ? 'location' : undefined}>
