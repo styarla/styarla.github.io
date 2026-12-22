@@ -101,9 +101,57 @@
   container-type: inline-size;
 }
 .objects {
-  display: block;
-  width: 100%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   filter: drop-shadow(1px 4px 3px #21090533);
+}
+/* Clip the shared photograph before moving each item around its own center.
+   The diagonal cut follows the laptop edge where it meets the organizer. */
+.piece { position: absolute; inset: 0; }
+.piece img { display: block; width: 100%; }
+.laptop {
+  clip-path: polygon(30% 0, 70% 0, 70% 50%, 74% 62%, 74% 65%, 26% 65%, 26% 62%, 28.1% 58.15%, 29% 55.65%, 30% 52%);
+}
+.organizer {
+  clip-path: polygon(0 0, 30% 0, 29.2% 54.8%, 28.1% 58%, 26% 60%, 0 60%);
+  transform-origin: 16% 36%;
+  transform: translate(-5%, 0) scale(.60);
+}
+.pencils {
+  clip-path: polygon(85% 0, 100% 0, 100% 60%, 86.5% 60%, 86.5% 40%, 85% 40%);
+  transform-origin: 91.5% 39%;
+  transform: translate(-68%, 2%) scale(.65);
+}
+.teddy {
+  clip-path: polygon(70% 0, 85.5% 0, 85.5% 40%, 87% 61%, 74% 61%, 70% 50%);
+  transform-origin: 79% 43%;
+  transform: translate(5%, -2%) scale(.81);
+}
+.yarn {
+  clip-path: inset(60% 79.1% 0 0);
+  transform-origin: 11% 80%;
+  transform: translate(77%, -2%) scale(.68);
+}
+.coffee {
+  clip-path: inset(68% 66% 0 20.9%);
+  transform-origin: 27% 83%;
+  transform: translate(-3%, -6%) scale(.74);
+}
+.notebook {
+  clip-path: inset(65% 38% 0 34%);
+  transform-origin: 48% 83%;
+  transform: translate(2%, 0) rotate(-3deg) scale(.76);
+}
+.stickers {
+  clip-path: inset(64.5% 17.1% 0 62%);
+  transform-origin: 73% 81%;
+  transform: translate(0, 2%) scale(.60);
+}
+.book {
+  clip-path: inset(61% 0 0 82.9%);
+  transform-origin: 91% 80%;
+  transform: translate(-80%, -2%) rotate(5deg) scale(.72);
 }
 /* Keep the text inside the screen as the 1774 × 887 image scales. */
 .screen {
@@ -216,10 +264,19 @@
 @media (max-width: 740px) {
   .studio { aspect-ratio: 100 / 100; }
   .desktop { width: 124%; left: -12%; top: 28%; }
+  .organizer { transform: translate(3.5%, 6%) scale(.57); }
+  .yarn { transform: translate(69%, -1%) scale(.6); }
+  .coffee { transform: translate(2%, -6%) scale(.69); }
+  .pencils, .stickers { display: none; }
+  .teddy { transform: translate(2%, -1%) scale(.75); }
+  .book { transform: translate(-74%, -1%) rotate(5deg) scale(.64); }
 }
 @media (max-width: 560px) {
   .studio { aspect-ratio: 100 / 148; }
   .desktop { width: 185%; left: -42.5%; top: 28%; }
+  .organizer, .yarn, .book { display: none; }
+  .coffee { transform: translate(4%, -2%) scale(.77); }
+  .teddy { transform: translate(-10%, 38%) scale(.66); }
   .desk-surface { inset-block-start: 56%; }
   .poster { width: 21%; padding: 1%; }
   .poster:nth-child(1) { left: 1%; top: 4%; }

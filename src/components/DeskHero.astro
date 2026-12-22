@@ -1,17 +1,19 @@
 ---
 import { Image } from 'astro:assets';
 import parcels from '../assets/photos/parcels.webp';
-import sky from '../assets/photos/sky.webp';
+import moma from '../assets/photos/moma.webp';
 import heart from '../assets/craft/heart.svg?url';
 import shore from '../assets/photos/shore.webp';
-import windowDisplay from '../assets/photos/window.webp';
+import timesSquare from '../assets/photos/times-square.webp';
 import desk from '../assets/photos/workdesk.webp';
 import '../styles/desk.css';
 
+// Each layer clips a different part of the same responsive image.
+const pieces = ['laptop', 'organizer', 'pencils', 'teddy', 'yarn', 'coffee', 'stickers', 'book', 'notebook'];
 const posters = [
   { src: parcels, alt: 'Yarn-wrapped gifts by a fireplace video' },
-  { src: sky, alt: 'Sunset over a suspension bridge' },
-  { src: windowDisplay, alt: 'Glass ornaments in a sunny shop window' },
+  { src: moma, alt: 'A MoMA banner between glass towers in Manhattan' },
+  { src: timesSquare, alt: 'Colorful Times Square billboards on a rainy day' },
   { src: shore, alt: 'A wooded cliff beside turquoise water' },
 ];
 ---
@@ -27,8 +29,25 @@ const posters = [
   </div>
   <div class="desk-surface"></div>
   <div class="desktop">
-    <Image class="objects" src={desk} widths={[900, 1350, 1774]} quality={92} sizes="(max-width: 560px) 185vw, (max-width: 740px) 124vw, (max-width: 960px) 100vw, (max-width: 1760px) 76vw, 1338px"
-      alt="MacBook on my craft table with yarn, stationery, a teddy bear and a cup of coffee" loading="eager" fetchpriority="high" />
+    <div class="objects" role="img" aria-label="MacBook on my craft table with an open notebook, a teddy bear and a cup of coffee">
+      {pieces.map(piece => (
+        <div class:list={['piece', piece]}>
+          <Image src={desk} widths={[900, 1350, 1774]} quality={92} alt=""
+            sizes="(max-width: 560px) 185vw, (max-width: 740px) 124vw, (max-width: 960px) 100vw, (max-width: 1760px) 76vw, 1338px"
+            loading="eager" fetchpriority="high" />
+          {piece === 'notebook' && (
+            <div class="journal" aria-hidden="true">
+              <span>field<br/>notes</span>
+              <svg viewBox="0 0 72 80" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M35 33Q19 61 32 74M28 62Q6 63 7 48Q21 48 28 62ZM29 70Q47 49 55 57Q48 71 29 70Z"/>
+                <path d="M35 22C22 2 50 1 41 21C57 6 66 29 45 28C66 36 44 51 39 34C37 55 14 42 31 31C11 40 9 16 31 26Z" fill="#ffd9d8"/>
+                <circle cx="37" cy="28" r="5" fill="#ffe399"/>
+              </svg>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
     <div class="screen">
       <div class="artboard">
         <div class="selection">
@@ -47,14 +66,6 @@ const posters = [
           </svg>
         </a>
       </div>
-    </div>
-    <div class="journal" aria-hidden="true">
-      <span>field<br/>notes</span>
-      <svg viewBox="0 0 72 80" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M35 33Q19 61 32 74M28 62Q6 63 7 48Q21 48 28 62ZM29 70Q47 49 55 57Q48 71 29 70Z"/>
-        <path d="M35 22C22 2 50 1 41 21C57 6 66 29 45 28C66 36 44 51 39 34C37 55 14 42 31 31C11 40 9 16 31 26Z" fill="#ffd9d8"/>
-        <circle cx="37" cy="28" r="5" fill="#ffe399"/>
-      </svg>
     </div>
   </div>
 </section>

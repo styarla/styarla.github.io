@@ -32,7 +32,7 @@ Keep linework rounded, slightly uneven and about 2.5 units thick. Use small rota
 
 ## Rendering and media
 
-GitHub Pages serves the HTML, styles and illustrations directly. Use SVG for the hand-drawn artwork so the strokes stay sharp at any screen density. The homepage uses responsive photos from `src/assets/photos/`. The four wall prints use IMG_5653 (parcels), IMG_4694 (sky), IMG_3621 (window) and IMG_4763 (shore). The fifth uses `src/assets/craft/heart.svg`.
+GitHub Pages serves the HTML, styles and illustrations directly. Use SVG for the hand-drawn artwork so the strokes stay sharp at any screen density. The homepage uses responsive photos from `src/assets/photos/`. The four wall prints use IMG_5653 (parcels), IMG_2520 (MoMA), IMG_2275 (Times Square) and IMG_4763 (shore). The fifth uses `src/assets/craft/heart.svg`.
 
 Edit the scene in `src/components/DeskHero.astro` and `src/styles/desk.css`. The laptop shows a Figma-style workspace. Keep the toolbar in the decorative `workspace.svg` background and the heading and work link in HTML. Scale the artboard and selection handles relative to the screen container. If you replace `workdesk.webp`, check the screen and journal alignment. The menu sits beside the desk on desktop and moves above it at 960 px and below.
 
