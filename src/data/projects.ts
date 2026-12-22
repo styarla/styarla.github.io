@@ -31,14 +31,6 @@ export const portfolio = {
     href: "/ai-dashboard-for-b2h.html",
     featured: true,
   },
-  issho: {
-    name: "Issho",
-    title: "Issho, a home for two",
-    tag: "Interaction design",
-    description: "A virtual apartment for the small rituals we miss when we live far apart.",
-    mascot: "issho",
-    href: "/issho.html",
-  },
   bloom: {
     name: "Bloom",
     title: "Bloom, a task companion",
@@ -46,6 +38,14 @@ export const portfolio = {
     description: "Can a reminder help college students start on time without adding stress?",
     mascot: "bloom",
     href: "/bloom.html",
+  },
+  issho: {
+    name: "Issho",
+    title: "Issho, a home for two",
+    tag: "Interaction design",
+    description: "A virtual apartment for the small rituals we miss when we live far apart.",
+    mascot: "issho",
+    href: "/issho.html",
   },
   buddy: {
     name: "Study Buddy",
