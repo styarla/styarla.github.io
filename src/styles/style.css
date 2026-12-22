@@ -99,6 +99,18 @@ nav a::after {
 }
 nav [aria-current]::after { opacity: 1; }
 
+@media (width > 960px) {
+  header { width: min(86%, 1280px); padding: 26px 0 16px; }
+  nav { gap: clamp(26px, 3.2vw, 52px); }
+  nav a {
+    font-size: clamp(17px, 1.4vw, 21px);
+    font-weight: 600;
+    gap: .45em;
+    text-transform: lowercase;
+  }
+  nav .doodle { width: 1.32em; height: 1.32em; }
+}
+
 /* The full header stays in the document flow. Only the compact bar catches clicks over content. */
 html { scroll-padding-top: 84px; }
 .scroll-nav { position: sticky; top: 0; z-index: 4; }
@@ -145,15 +157,15 @@ header.compact nav a {
   text-transform: lowercase;
 }
 header.compact nav .doodle { width: 26px; height: 26px; }
-.compact nav a::after, .compact nav a:not([aria-current]) span { display: none; }
-header.compact nav [aria-current] {
+.compact nav a::after, .compact nav a:not([aria-current], [data-fallback]) span { display: none; }
+header.compact nav :is([aria-current], [data-fallback]) {
   gap: 7px;
   padding-inline: 11px 15px;
   background: var(--panel);
   box-shadow: 0 1px 3px #934b4a30;
 }
 .compact nav a:focus-visible { outline-offset: 0; }
-.compact nav a:not([aria-current])::before {
+.compact nav a:not([aria-current], [data-fallback])::before {
   content: attr(aria-label);
   position: absolute;
   top: calc(100% + 16px);
@@ -166,13 +178,13 @@ header.compact nav [aria-current] {
   pointer-events: none;
   opacity: 0;
 }
-.compact nav a:not([aria-current]):focus-visible::before { opacity: 1; }
+.compact nav a:not([aria-current], [data-fallback]):focus-visible::before { opacity: 1; }
 @media (hover: hover) {
-  .compact nav a:not([aria-current]):hover::before { opacity: 1; }
-  .compact nav a:not([aria-current]):hover { background: #fffdf480; }
+  .compact nav a:not([aria-current], [data-fallback]):hover::before { opacity: 1; }
+  .compact nav a:not([aria-current], [data-fallback]):hover { background: #fffdf480; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  header.compact nav [aria-current] span { animation: show-label .3s ease; }
+  header.compact nav :is([aria-current], [data-fallback]) span { animation: show-label .3s ease; }
   @keyframes show-label { from { opacity: 0; } to { opacity: 1; } }
 }
 @media (max-width: 640px) {

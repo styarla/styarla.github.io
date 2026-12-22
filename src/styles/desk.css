@@ -7,18 +7,6 @@
   isolation: isolate;
 }
 
-@media (width > 960px) {
-  .home header { width: min(86%, 1280px); padding: 26px 0 16px; }
-  .home nav { gap: clamp(26px, 3.2vw, 52px); }
-  .home nav a {
-    font-size: clamp(17px, 1.4vw, 21px);
-    font-weight: 600;
-    gap: .45em;
-    text-transform: lowercase;
-  }
-  .home nav .doodle { width: 1.32em; height: 1.32em; }
-}
-
 .poster {
   position: absolute;
   width: 12.1%;

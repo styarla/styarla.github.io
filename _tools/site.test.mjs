@@ -33,6 +33,8 @@ test('Compact navigation keeps accessible names and an active destination on eac
     const links = [...nav.matchAll(/<a href="[^"]+" aria-label="([^"]+)"([^>]*)>[\s\S]*?<span>([^<]+)<\/span>/g)];
     assert.deepEqual(links.map(m => m[1]), ['Home', 'Work', 'About', 'Contact'], name);
     for (const match of links) assert.equal(match[1], match[3], name);
+    const fallback = links.filter(m => m[2].includes('data-fallback')).map(m => m[1]);
+    assert.deepEqual(fallback, name === '404.html' ? ['Home'] : [], name);
     const active = links.filter(m => m[2].includes('aria-current')).map(m => m[1]);
     const page = { 'index.html': 'Home', 'about.html': 'About', 'contact.html': 'Contact' }[name];
     assert.deepEqual(active, name === '404.html' ? [] : [page ?? 'Work'], name);

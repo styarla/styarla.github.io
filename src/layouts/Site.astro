@@ -40,7 +40,10 @@ const nav = [
       </a>
       <nav aria-label="Main">
         {nav.map(({ icon, href, label }) => (
-          <a href={href} aria-label={label} aria-current={page === icon ? 'page' : page === 'case' && icon === 'work' ? 'location' : undefined}>
+          <a href={href} aria-label={label}
+            aria-current={page === icon ? 'page' : page === 'case' && icon === 'work' ? 'location' : undefined}
+            data-fallback={page === '404' && icon === 'home' ? 'home' : undefined}
+          >
             <Doodle name={icon} /><span>{label}</span>
           </a>
         ))}

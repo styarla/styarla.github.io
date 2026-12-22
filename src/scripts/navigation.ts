@@ -9,13 +9,17 @@ let compact = false;
 
 function currentSection() {
   if (!home) return active;
+  if (scrollY <= 0) return 0;
   if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) return 3;
   return sections.filter(section => section.getBoundingClientRect().top <= innerHeight * .32).length;
 }
 
 function update(animate = true) {
   // Separate thresholds prevent flickering when the scroll direction reverses.
-  const collapse = scrollY > (compact ? 28 : 72);
+  // Short pages may have less than 72px of available scroll.
+  const range = document.documentElement.scrollHeight - innerHeight;
+  const threshold = compact ? Math.min(28, range * .2) : Math.min(72, range * .5);
+  const collapse = range > 0 && scrollY > threshold;
   const index = currentSection();
   if (collapse === compact && index === active) return;
 
