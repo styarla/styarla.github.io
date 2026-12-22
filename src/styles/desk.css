@@ -124,7 +124,6 @@
   box-shadow: 0 .25cqw 1cqw #0002;
   text-align: center;
 }
-.screen .hand { font-size: 5.7cqw; line-height: 1.04; transform: translateY(.18em); }
 .selection {
   --selection-blue: #0d99ff;
   --selection-width: 78cqw;
@@ -166,7 +165,6 @@
   background: #cb285d;
   border-radius: .25cqw 1cqw 1cqw;
 }
-.discipline { font: 600 max(11px, 4cqw)/1.25 var(--sans); }
 .screen .button {
   display: inline-flex;
   align-items: center;

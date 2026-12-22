@@ -7,7 +7,6 @@
 .bio { padding-block: clamp(40px, 5vw, 68px) clamp(60px, 6vw, 90px); }
 .bio h1 { font-size: clamp(40px, 4.45vw, 58px); letter-spacing: -.025em; }
 .bio p + p, .bio h1 + p, .story p { margin-top: 16px; }
-.bio img { width: 100%; }
 .bio .actions, .postcard .actions { column-gap: 28px; }
 
 .gingham { padding-block: clamp(36px, 5vw, 68px); }
@@ -40,6 +39,20 @@
 .print + .print::before { background: var(--gingham) var(--panel); background-size: 12px 12px; transform: rotate(3deg); }
 .print img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
 .print .hand { font-size: clamp(16px, 1.65vw, 22px); padding-block: .75em .12em; }
+.portrait {
+  justify-self: center;
+  width: min(86%, 400px);
+  padding: min(4%, 18px);
+  padding-bottom: min(15%, 64px);
+  transform: rotate(3deg);
+}
+.portrait svg {
+  position: absolute;
+  width: 21%;
+  bottom: 1%;
+  right: 2%;
+  transform: rotate(12deg);
+}
 
 .field-notes { max-width: 980px; padding-block: clamp(52px, 6vw, 88px); }
 .field-notes h2 { margin-bottom: 20px; }
@@ -61,7 +74,7 @@
 @media (max-width: 810px) {
   .bio, .prototype { grid-template-columns: 1fr; row-gap: 32px; }
   .bio { max-width: 580px; padding-block: 32px 42px; }
-  .bio img { max-width: 420px; margin-inline: auto; }
+  .portrait { margin-top: 16px; }
   .prototype { max-width: 630px; padding: clamp(22px, 6vw, 40px); }
   .story, .prints { grid-area: auto; }
   .prints { width: min(95%, 400px); margin-inline: auto; }
