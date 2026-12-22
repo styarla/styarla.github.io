@@ -19,7 +19,7 @@ test('Navigation uses the supplied wordmark and only the four current destinatio
   assert.ok(!pages.has('coffee-table.html'));
   for (const [name, html] of pages) {
     assert.match(html, /<a class="logo"[^>]*>\s*<img src="[^"]*shrina\.ux\.[^"]*\.svg"/, name);
-    assert.equal(html.includes('ux research and product builder'), name === 'index.html', name);
+    assert.doesNotMatch(html, /id="tagline"|aria-describedby="tagline"/, name);
     const nav = html.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)?.[1];
     assert.deepEqual(Array.from(nav.matchAll(/<a href="([^"]+)"/g), m => m[1]),
       ['/index.html', '/projects.html', '/about.html', '/contact.html'], name);

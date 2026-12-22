@@ -21,7 +21,7 @@ Research is a craft. Show how a question changed, what people did and which deci
 
 ## Illustrations and layout
 
-Keep linework rounded, slightly uneven and about 2.5 units thick. Use small rotations for paper and taped elements. The shared SVG symbols in `src/assets/craft/doodles.svg` are decorative. Put the actual label in the HTML. Use the supplied `src/assets/craft/shrina.ux.svg` wordmark on every page. On the homepage, set “ux research and product builder” beneath it in Lora SemiBold Italic. The navigation links to Home, Work, About and Contact. Mark the active link with a berry dotted line. The four-hole button in `src/assets/craft/button.svg` is the favicon.
+Keep linework rounded, slightly uneven and about 2.5 units thick. Use small rotations for paper and taped elements. The shared SVG symbols in `src/assets/craft/doodles.svg` are decorative. Put the actual label in the HTML. Use the supplied `src/assets/craft/shrina.ux.svg` wordmark on its own on every page. The navigation links to Home, Work, About and Contact. Mark the active link with a berry dotted line. The four-hole button in `src/assets/craft/button.svg` is the favicon.
 
 - **Home** brings together the MacBook desk scene, cream-white pinboard, gingham About section and striped postcard. Keep the `#about` anchor for links to the introduction.
 - **About** lives at `/about.html`. The star on Shrina’s Polaroid (IMG_4664) links the introduction to the Luna prototype story. Use the original prototype photos and keep the links to work, résumés and Contact.
@@ -34,7 +34,7 @@ Keep linework rounded, slightly uneven and about 2.5 units thick. Use small rota
 
 GitHub Pages serves the HTML, styles and illustrations directly. Use SVG for the hand-drawn artwork so the strokes stay sharp at any screen density. The homepage uses responsive photos from `src/assets/photos/`. The four wall prints use IMG_5653 (parcels), IMG_2520 (MoMA), IMG_2275 (Times Square) and IMG_4763 (shore). The fifth uses `src/assets/craft/heart.svg`.
 
-Edit the scene in `src/components/DeskHero.astro` and `src/styles/desk.css`. The laptop shows a Figma-style workspace. Keep the toolbar in the decorative `workspace.svg` background and the heading and work link in HTML. Scale the artboard and selection handles relative to the screen container. If you replace `workdesk.webp`, check the screen and journal alignment. The menu sits beside the desk on desktop and moves above it at 960 px and below.
+Edit the scene in `src/components/DeskHero.astro` and `src/styles/desk.css`. The laptop shows a Figma-style workspace. Keep the toolbar in the decorative `workspace.svg` background and the heading and work link in HTML. Scale the artboard and selection handles relative to the screen container. If you replace `workdesk.webp`, check the screen and journal alignment. Keep the navigation above the centered desk at all screen sizes. On desktop, place the wordmark on the left and the links on the right against the plain cream background.
 
 The bear and chick in `CrochetCrew.astro` use outlines traced for their specific photos. Adjust the paths if either photo changes. Keep the homepage and project archive usable without JavaScript.
 
