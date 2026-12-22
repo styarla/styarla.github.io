@@ -39,6 +39,14 @@ export const portfolio = {
     mascot: "issho",
     href: "/issho.html",
   },
+  bloom: {
+    name: "Bloom",
+    title: "Bloom, a task companion",
+    tag: "Behavior change · UX research",
+    description: "Can a reminder help college students start on time without adding stress?",
+    mascot: "bloom",
+    href: "/bloom.html",
+  },
   buddy: {
     name: "Study Buddy",
     title: "Study Buddy for CBIT",

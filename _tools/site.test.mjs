@@ -10,9 +10,14 @@ const pages = new Map(readdirSync(dist)
 test('GitHub Pages keeps the custom domain and all existing entry points', () => {
   assert.equal(readFileSync(new URL('CNAME', dist), 'utf8').trim(), 'shrinatyarla.com');
   for (const slug of ['index', 'projects', 'about', 'contact', '404', 'mastery-project',
-    'ai-dashboard-for-b2h', 'issho', 'peer-study-app', 'dearborn-project']) {
+    'ai-dashboard-for-b2h', 'issho', 'bloom', 'peer-study-app', 'dearborn-project']) {
     assert.ok(pages.has(slug + '.html'), 'Missing page ' + slug);
   }
+});
+
+test('Bloom is reachable from Work and links to the Figma prototype', () => {
+  assert.match(pages.get('projects.html'), /href="\/bloom\.html"/);
+  assert.match(pages.get('bloom.html'), /href="https:\/\/www\.figma\.com\/make\/BRjZT6iXgeKXj9SKRisxZ0\//);
 });
 
 test('Navigation uses the supplied wordmark and only the four current destinations', () => {

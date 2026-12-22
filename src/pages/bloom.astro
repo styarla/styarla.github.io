@@ -1,0 +1,159 @@
+---
+import CaseStudy from '../layouts/CaseStudy.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import GalleryImage from '../components/GalleryImage.astro';
+import { portfolio } from '../data/projects';
+
+const prototype = 'https://www.figma.com/make/BRjZT6iXgeKXj9SKRisxZ0/Build-Bloom-Task-Companion?t=Hmfqd91DYOH40IBn-1';
+---
+<CaseStudy
+  project={portfolio.bloom}
+  question="What happens after you hit snooze?"
+  intro="You planned to study at five. It’s 5:40, and you still haven’t opened your notes. Bloom is a task companion for college students who could use a hand getting started."
+  disciplines="Behavior change · Mobile prototype · SI 684"
+  metadata={{
+    "My role": "User researcher and project manager",
+    "Timeline": "October–December 2026",
+    "Team": "Aliyah Hall, Shrina Tyarla and Tunisia Smith",
+    "Methods": "Literature review, prototyping in Figma Make and usability testing",
+  }}
+>
+  <img slot="cover" src="/assets/bloom/home.webp" width="583" height="1264" fetchpriority="high" alt="Bloom’s home screen puts Start Task beneath the next study session." />
+  <Fragment slot="summary">
+    <p>A checkmark looks the same whether you started on time or spent forty minutes putting it off. As Bloom’s user researcher and project manager, I wanted to know what could help in those forty minutes without adding pressure.</p>
+    <p>Our prototype asks what got in the way when a student snoozes a reminder. Usability testing also led us to add a short window to get ready before the focus timer starts.</p>
+    <p><a class="button" href={prototype}>Open Bloom in Figma <span aria-hidden="true">↗</span></a></p>
+  </Fragment>
+
+  <section class="case-section">
+    <SectionTitle icon="notes" number="01">The time a to-do list misses</SectionTitle>
+    <p class="case-p">
+      We started with three familiar delays. A student keeps scrolling past bedtime, puts off lunch,
+      or opens an assignment much later than planned. A <a href="https://doi.org/10.3389/fpsyg.2026.1767938">review of research on bedtime procrastination</a> found that university students who put off sleep
+      reported more stress. We decided to track how students felt alongside when they started.
+    </p>
+    <p class="case-p">
+      With one term to build and test Bloom, we narrowed the prototype to schoolwork.
+      We asked students to choose when they wanted to <strong>start</strong> a task and how long they
+      expected it to take. That gave us a point in time to offer help and a way to measure the delay.
+    </p>
+    <div class="screen-gallery three-up" tabindex="0" role="group" aria-label="Planning and starting a task in Bloom">
+      <GalleryImage src="/assets/bloom/new-task.webp" width={583} height={1264}
+        alt="New task form with start date, start time, duration presets and a Focus Lock switch.">
+        <strong>Make a plan</strong> Pick a start time, even if the deadline is days away.
+      </GalleryImage>
+      <GalleryImage src="/assets/bloom/home.webp" width={583} height={1264}
+        alt="Bloom highlights Study for quiz at 5 PM, with a yellow Start Task button above the daily plan.">
+        <strong>Find the next step</strong> Start the study session straight from Home.
+      </GalleryImage>
+      <GalleryImage src="/assets/bloom/task-details.webp" width={583} height={1264}
+        alt="Morning review notes was planned for 9 AM and started at 9:06 AM. No partner is assigned.">
+        <strong>See the difference</strong> Here, 9:06 counts as on time for a 9:00 plan.
+      </GalleryImage>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <SectionTitle icon="pencil" number="02">When you haven’t forgotten</SectionTitle>
+    <p class="case-p">
+      A reminder assumes you forgot. But you might remember the quiz perfectly well and still
+      dread opening your notes. Our reading on avoidance suggested that naming the feeling
+      could make it easier to choose a next step. So we kept snooze and gave it a follow-up question.
+    </p>
+    <blockquote class="pull-quote">
+      “What’s making it hard to get started?”
+      <cite>Bloom’s snooze check-in</cite>
+    </blockquote>
+    <p class="case-p">
+      Students can choose a reason or write their own. The answer changes the suggestion they get.
+    </p>
+    <div class="solution-grid">
+      <div class="solution-card">
+        <h3>Feeling tired</h3>
+        <p>Bloom suggests, “Take a short break or adjust your plan.” A student who needs rest can move the task.</p>
+      </div>
+      <div class="solution-card">
+        <h3>Getting distracted</h3>
+        <p>Bloom suggests starting a focus session with Focus Lock for the apps the student finds distracting.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <SectionTitle icon="test" number="03">Thirty seconds to get ready</SectionTitle>
+    <p class="case-p">
+      Usability testing changed what happened after a student tapped Start. We clarified how the
+      focus timer worked and added a 30-second countdown. Now there’s time to find a notebook
+      or open the right tab before the study clock starts. If your notes are already out, you can skip it.
+    </p>
+    <div class="screen-gallery" tabindex="0" role="group" aria-label="Preparing for a focus session and starting the timer">
+      <GalleryImage src="/assets/bloom/prepare.webp" width={584} height={1265}
+        alt="Preparation timer with 19 seconds left, a pause control and options to begin immediately.">
+        <strong>Before the session</strong> Pause the countdown or go straight to work.
+      </GalleryImage>
+      <GalleryImage src="/assets/bloom/focus.webp" width={584} height={1264}
+        alt="Study for quiz focus timer with 44 minutes and 46 seconds remaining and an explanation of Focus Lock.">
+        <strong>During the session</strong> Check the time remaining, pause or finish early.
+      </GalleryImage>
+    </div>
+    <p class="case-p">
+      The prototype simulates Focus Lock. We’d still need to check which app and notification
+      restrictions iOS and Android allow before promising students a distraction-free session.
+    </p>
+  </section>
+
+  <section class="case-section">
+    <SectionTitle icon="make" number="04">What would help tomorrow?</SectionTitle>
+    <p class="case-p">
+      Some students might want a friend to know they finished studying. That doesn’t mean
+      they want to share why they struggled to start. We made accountability a choice for each
+      task and kept the optional evening reflection private. The prototype lets students name
+      a partner. We left the partner’s side of the exchange for a later version.
+    </p>
+    <div class="screen-gallery three-up" tabindex="0" role="group" aria-label="Reviewing progress and reflecting on delays">
+      <GalleryImage src="/assets/bloom/week.webp" width={584} height={1265}
+        alt="Sample week in Bloom showing 16 of 24 tasks completed, with a daily bar chart.">
+        <strong>Look back</strong> Pick a day to revisit the tasks you planned.
+      </GalleryImage>
+      <GalleryImage src="/assets/bloom/reflect.webp" width={584} height={1265}
+        alt="Reflection form with options including feeling overwhelmed, feeling tired and preferring not to say.">
+        <strong>Name a barrier</strong> Leave a note for tomorrow or skip the reflection.
+      </GalleryImage>
+      <GalleryImage src="/assets/bloom/patterns.webp" width={584} height={1265}
+        alt="Recurring barriers and a suggestion to choose one action that takes less than five minutes.">
+        <strong>Try a smaller start</strong> If you’re stuck, choose one thing you can do in five minutes.
+      </GalleryImage>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <SectionTitle icon="ribbon" number="05">Would students start sooner?</SectionTitle>
+    <p class="case-p">
+      One tester pointed out that you could procrastinate inside Bloom itself. They thought a
+      shared streak with a partner might help. As a researcher, I’d want to see what happens
+      after someone puts the phone down. Do they open their notes, or just spend more time planning?
+    </p>
+    <p class="case-p">
+      We tested the prototype’s usability. To measure behavior change, we proposed a study over
+      several weeks, comparing each student’s final week with their own baseline. <strong>We set three targets for that study.</strong>
+    </p>
+    <div class="impact-metrics-bar">
+      <div class="metric-card">
+        <span class="metric-number">Delay</span>
+        Cut the average delay by at least 25%. A 40-minute wait would drop to 30 minutes or less.
+      </div>
+      <div class="metric-card">
+        <span class="metric-number">Timing</span>
+        Raise the share of tasks started within 10 minutes of the plan by at least 20 percentage points, say from 40% to 60%.
+      </div>
+      <div class="metric-card">
+        <span class="metric-number">Stress</span>
+        Keep reported stress at or below baseline. Starting sooner at the cost of more stress would miss the point.
+      </div>
+    </div>
+    <p class="case-p">
+      I’d also ask about the days students moved a task on purpose. Taking a break to eat lunch
+      might look like a delay in the data. For a student who usually skips lunch, it could be progress.
+    </p>
+  </section>
+</CaseStudy>
