@@ -1,5 +1,15 @@
 /* The wall, menu and desk share the same coordinate space as the mockup. */
 .home { --scene-width: min(100%, 1760px); }
+.home .logo {
+  gap: 5px;
+  color: var(--ink);
+  text-decoration: none;
+  text-align: center;
+}
+#tagline {
+  font: italic 600 13px/1.25 var(--serif);
+  text-wrap: balance;
+}
 .studio {
   position: relative;
   width: var(--scene-width);
@@ -15,13 +25,13 @@
     z-index: 2;
     left: calc(50% - var(--scene-width) * .47);
     top: min(7.6vw, 134px);
-    width: min(18.25vw, 321px);
-    aspect-ratio: 1 / 2.46;
-    padding: min(4.2vw, 74px) 0 min(5.3vw, 93px);
-    gap: 2vw;
+    width: calc(min(18.25vw, 321px) - 4px);
+    aspect-ratio: 1 / 2.5;
+    padding: min(6.25vw, 110px) 0 min(9vw, 158px);
+    gap: min(2.85vw, 50px);
     flex-direction: column;
     background: var(--panel);
-    outline: 1.5px dashed #96526799;
+    outline: 1px dashed #dc6a82;
     outline-offset: -10px;
     box-shadow: var(--shadow), 4px 8px 16px #45191016;
   }
@@ -35,12 +45,13 @@
     background: repeating-linear-gradient(90deg, #ffd9d8ed 0 9px, #ffcacaeb 9px 11px);
     transform: rotate(-4deg);
   }
-  .home .logo { width: 63%; }
-  .home .logo img { width: 100%; }
+  .home .logo { width: calc(100% - 36px); gap: min(.95vw, 16px); }
+  .home .logo img { max-width: 82%; }
+  #tagline { font-size: clamp(12px, .93vw, 16px); }
   .home nav {
     flex-direction: column;
     flex: 1;
-    justify-content: space-evenly;
+    justify-content: space-between;
     gap: 0;
   }
   .home nav a {
@@ -50,6 +61,10 @@
     text-transform: lowercase;
   }
   .home nav .doodle { width: 1.32em; height: 1.32em; }
+}
+
+@media (960px < width <= 1180px) {
+  .home header { padding-block: 5vw 6vw; }
 }
 
 .poster {

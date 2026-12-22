@@ -1,3 +1,4 @@
+#work { background: color-mix(in srgb, var(--panel) 65%, var(--paper)); }
 #work .wrap { padding-block: 48px 88px; }
 .section-heading { gap: 10px; margin-bottom: 42px; }
 .gingham { padding: 62px 0; }

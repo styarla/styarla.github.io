@@ -18,7 +18,8 @@ test('GitHub Pages keeps the custom domain and all existing entry points', () =>
 test('Navigation uses the supplied wordmark and only the four current destinations', () => {
   assert.ok(!pages.has('coffee-table.html'));
   for (const [name, html] of pages) {
-    assert.match(html, /<a class="logo"[^>]*>\s*<img src="[^"]*shrina\.[^"]*\.svg"/, name);
+    assert.match(html, /<a class="logo"[^>]*>\s*<img src="[^"]*shrina\.ux\.[^"]*\.svg"/, name);
+    assert.equal(html.includes('ux research and product builder'), name === 'index.html', name);
     const nav = html.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)?.[1];
     assert.deepEqual(Array.from(nav.matchAll(/<a href="([^"]+)"/g), m => m[1]),
       ['/index.html', '/projects.html', '/about.html', '/contact.html'], name);

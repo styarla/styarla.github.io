@@ -1,7 +1,7 @@
 ---
 import '../styles/style.css';
 import Doodle from '../components/Doodle.astro';
-import wordmark from '../assets/craft/shrina.svg?url';
+import wordmark from '../assets/craft/shrina.ux.svg?url';
 import button from '../assets/craft/button.svg?url';
 
 interface Props {
@@ -35,8 +35,9 @@ const nav = [
   <body class:list={{ home: page === 'home' }}>
     <a class="skip" href="#main">Skip to content</a>
     <header>
-      <a class="logo" href="/index.html" aria-label="Shrina Tyarla home">
-        <img src={wordmark} alt="Shrina" width="149" height="37" />
+      <a class="logo" href="/index.html" aria-label="Shrina Tyarla home" aria-describedby={page === 'home' ? 'tagline' : undefined}>
+        <img src={wordmark} alt="shrina.ux" width="148" height="25" />
+        {page === 'home' && <span id="tagline">ux research and product builder</span>}
       </a>
       <nav aria-label="Main">
         {nav.map(({ icon, href, label }) => (

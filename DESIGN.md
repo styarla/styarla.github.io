@@ -21,9 +21,9 @@ Research is a craft. Show how a question changed, what people did and which deci
 
 ## Illustrations and layout
 
-Keep linework rounded, slightly uneven and about 2.5 units thick. Use small rotations for paper and taped elements. The shared SVG symbols in `src/assets/craft/doodles.svg` are decorative. Put the actual label in the HTML. Use the supplied `src/assets/craft/shrina.svg` wordmark on every page. The navigation links to Home, Work, About and Contact. Mark the active link with a berry dotted line. The four-hole button in `src/assets/craft/button.svg` is the favicon.
+Keep linework rounded, slightly uneven and about 2.5 units thick. Use small rotations for paper and taped elements. The shared SVG symbols in `src/assets/craft/doodles.svg` are decorative. Put the actual label in the HTML. Use the supplied `src/assets/craft/shrina.ux.svg` wordmark on every page. On the homepage, set “ux research and product builder” beneath it in Lora SemiBold Italic. The navigation links to Home, Work, About and Contact. Mark the active link with a berry dotted line. The four-hole button in `src/assets/craft/button.svg` is the favicon.
 
-- **Home** brings together the MacBook desk scene, ricrac divider, pinboard, gingham About section and striped postcard. Keep the `#about` anchor for links to the introduction.
+- **Home** brings together the MacBook desk scene, cream-white pinboard, gingham About section and striped postcard. Keep the `#about` anchor for links to the introduction.
 - **About** lives at `/about.html`. The star on Shrina’s Polaroid (IMG_4664) links the introduction to the Luna prototype story. Use the original prototype photos and keep the links to work, résumés and Contact.
 - **Work** shares project mascots with the homepage and case covers. Give each article one link and a clear project name. Upcoming work has a label without a link.
 - **Case studies** pair original project images with small illustrated stickers. Keep the reading column quiet. Use a grid-paper margin, a summary note and stitched section breaks. Galleries scroll within the sheet on narrow screens.
