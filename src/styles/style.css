@@ -134,12 +134,6 @@ footer img { transform: rotate(20deg); }
 .page-intro { padding: 52px 0 64px; text-align: center; }
 .page-intro .intro { max-width: 610px; margin: 20px auto 0; }
 .label, .card-tag, .disciplines { color: var(--moss); font: 700 16px/1.45 var(--sans); }
-.ricrac::before {
-  content: "";
-  display: block;
-  height: 18px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='18'%3E%3Cpath d='M-9 3 8.5 15 25.5 3 43 15' stroke='%2368012e' stroke-width='6' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x;
-}
 
 /* Taped notes on the pinboard */
 .work-grid, .resume-grid { display: grid; gap: 48px 30px; grid-template-columns: repeat(3, minmax(0,1fr)); }
