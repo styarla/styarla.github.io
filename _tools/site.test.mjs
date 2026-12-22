@@ -27,6 +27,18 @@ test('Navigation uses the supplied wordmark and only the four current destinatio
   }
 });
 
+test('Compact navigation keeps accessible names and an active destination on each page', () => {
+  for (const [name, html] of pages) {
+    const nav = html.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)[1];
+    const links = [...nav.matchAll(/<a href="[^"]+" aria-label="([^"]+)"([^>]*)>[\s\S]*?<span>([^<]+)<\/span>/g)];
+    assert.deepEqual(links.map(m => m[1]), ['Home', 'Work', 'About', 'Contact'], name);
+    for (const match of links) assert.equal(match[1], match[3], name);
+    const active = links.filter(m => m[2].includes('aria-current')).map(m => m[1]);
+    const page = { 'index.html': 'Home', 'about.html': 'About', 'contact.html': 'Contact' }[name];
+    assert.deepEqual(active, name === '404.html' ? [] : [page ?? 'Work'], name);
+  }
+});
+
 test('About has a dedicated navigation link and the homepage keeps its original anchor', () => {
   assert.match(pages.get('index.html'), /id="about"/);
   for (const [name, html] of pages) {

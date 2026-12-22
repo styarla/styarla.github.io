@@ -40,12 +40,13 @@ const nav = [
       </a>
       <nav aria-label="Main">
         {nav.map(({ icon, href, label }) => (
-          <a href={href} aria-current={page === icon ? 'page' : page === 'case' && icon === 'work' ? 'location' : undefined}>
-            <Doodle name={icon} />{label}
+          <a href={href} aria-label={label} aria-current={page === icon ? 'page' : page === 'case' && icon === 'work' ? 'location' : undefined}>
+            <Doodle name={icon} /><span>{label}</span>
           </a>
         ))}
       </nav>
     </header>
+    <script src="../scripts/navigation.ts"></script>
     <main id="main" class={page === '404' ? 'wrap page-intro' : undefined}>
       <slot />
     </main>
