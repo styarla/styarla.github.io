@@ -21,9 +21,9 @@ body, .scroll-nav:not(.compact)::before { background-color: var(--panel); }
   overflow: hidden;
 }
 .pin img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.floor-plan { left: 14%; top: -6%; width: 13%; height: min(23%, 13vw); }
+.pin.floor-plan { left: 14%; top: -6%; width: 13%; height: min(23%, 13vw); }
 /* Center the rooms in the original phone screenshot. */
-.floor-plan img {
+.pin.floor-plan img {
   position: absolute;
   left: -18%;
   top: 62%;
@@ -32,8 +32,8 @@ body, .scroll-nav:not(.compact)::before { background-color: var(--panel); }
   height: auto;
   transform: translateY(-39%);
 }
-.luna { left: -1%; bottom: 34%; width: 12%; height: min(41%, 24vw); background: #f0def2; }
-.luna img {
+.pin.luna { left: -1%; bottom: 34%; width: 12%; height: min(41%, 24vw); background: #f0def2; }
+.pin.luna img {
   position: absolute;
   top: 8%;
   left: 12%;
@@ -41,7 +41,7 @@ body, .scroll-nav:not(.compact)::before { background-color: var(--panel); }
   height: auto;
   border-radius: 11% / 5%;
 }
-.flower {
+.pin.flower {
   left: 6.5%;
   bottom: 10%;
   width: 12.5%;
@@ -49,8 +49,8 @@ body, .scroll-nav:not(.compact)::before { background-color: var(--panel); }
   background: var(--dots) var(--pink);
   background-size: 14px 14px;
 }
-.flower img { object-fit: contain; transform: rotate(-8deg) scale(.93); }
-.notes {
+.pin.flower img { object-fit: contain; transform: rotate(-8deg) scale(.93); }
+.pin.notes {
   right: 17%;
   top: 0;
   width: 15%;
@@ -58,11 +58,11 @@ body, .scroll-nav:not(.compact)::before { background-color: var(--panel); }
   background: #dceff1;
   border-radius: 0 0 0 clamp(18px, 2vw, 38px);
 }
-.notes img { position: absolute; top: 0; left: 8%; width: 78%; height: auto; transform: translateY(-8%); }
-.pouch { right: 6.5%; top: -6%; width: 13%; height: 33%; }
-.pouch img { object-position: 50% 48%; }
-.progress { right: 14%; bottom: -10%; width: 18%; height: 41%; background: #bfe3d8; }
-.progress img {
+.pin.notes img { position: absolute; top: 0; left: 8%; width: 78%; height: auto; transform: translateY(-8%); }
+.pin.pouch { right: 6.5%; top: -6%; width: 13%; height: 33%; }
+.pin.pouch img { object-position: 50% 48%; }
+.pin.progress { right: 14%; bottom: -10%; width: 18%; height: 41%; background: #bfe3d8; }
+.pin.progress img {
   position: absolute;
   top: 9%;
   left: 10%;
@@ -102,12 +102,12 @@ body, .scroll-nav:not(.compact)::before { background-color: var(--panel); }
   .pinboard { min-height: clamp(570px, calc(100svh - 88px), 790px); }
   .pin-copy { width: 65%; }
   .pin-copy h1 { font-size: 6.1vw; }
-  .floor-plan { width: 18%; height: 18vw; }
-  .pouch { width: 17%; right: 4%; }
-  .notes { right: 18%; width: 19%; }
-  .luna { width: 16%; height: min(41%, 32vw); }
-  .flower { left: 3%; width: 15%; height: 28%; bottom: 12%; }
-  .progress { width: 23%; height: 35%; right: 7%; }
+  .pin.floor-plan { width: 18%; height: 18vw; }
+  .pin.pouch { width: 17%; right: 4%; }
+  .pin.notes { right: 18%; width: 19%; }
+  .pin.luna { width: 16%; height: min(41%, 32vw); }
+  .pin.flower { left: 3%; width: 15%; height: 28%; bottom: 12%; }
+  .pin.progress { width: 23%; height: 35%; right: 7%; }
 }
 @media (max-width: 810px) {
   .pinboard { min-height: clamp(560px, calc(100svh - 136px), 800px); }
@@ -121,10 +121,10 @@ body, .scroll-nav:not(.compact)::before { background-color: var(--panel); }
   .pin-copy .intro { font-size: 16px; max-width: 22em; }
   .pin-copy a { margin-top: 12px; }
   .pin-copy a svg { width: 22px; }
-  .floor-plan { width: 30%; left: 4%; height: min(21%, 30vw); }
-  .pouch { width: 25%; height: 25%; right: 2%; }
-  .notes { top: -14px; width: 31%; right: 22%; height: 14%; }
-  .luna { bottom: -2%; height: 28%; width: 23%; left: -2%; }
-  .flower { left: 16%; bottom: -3%; width: 26%; height: 21%; }
-  .progress { width: 34%; right: 6%; bottom: -7%; height: 31%; }
+  .pin.floor-plan { width: 30%; left: 4%; height: min(21%, 30vw); }
+  .pin.pouch { width: 25%; height: 25%; right: 2%; }
+  .pin.notes { top: -14px; width: 31%; right: 22%; height: 14%; }
+  .pin.luna { bottom: -2%; height: 28%; width: 23%; left: -2%; }
+  .pin.flower { left: 16%; bottom: -3%; width: 26%; height: 21%; }
+  .pin.progress { width: 34%; right: 6%; bottom: -7%; height: 31%; }
 }
