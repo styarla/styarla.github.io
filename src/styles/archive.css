@@ -2,3 +2,129 @@
 .archive { background: linear-gradient(#f5f1e0b8,#f5f1e0b8), var(--grid); background-size: auto, 24px 24px, 24px 24px; }
 .archive article:nth-child(3n+2)::before { background: var(--gingham) var(--panel); background-size: 14px 14px; }
 .archive article:nth-child(3n)::before { background: var(--dots) var(--pink); background-size: 10px 10px; }
+
+/* The header and the pinboard share the same light paper. */
+body, .scroll-nav:not(.compact)::before { background-color: var(--panel); }
+.scroll-nav:not(.compact)::before { box-shadow: 0 0 0 100vmax var(--panel); }
+.pinboard {
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(530px, calc(100svh - 86px), 880px);
+  padding-block: 110px 60px;
+}
+.pins { position: absolute; inset: 0; pointer-events: none; }
+.pin {
+  position: absolute;
+  border-radius: clamp(18px, 2vw, 38px);
+  overflow: hidden;
+}
+.pin img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.floor-plan { left: 14%; top: -6%; width: 13%; height: min(23%, 13vw); }
+/* Center the rooms in the original phone screenshot. */
+.floor-plan img {
+  position: absolute;
+  left: -18%;
+  top: 62%;
+  width: 136%;
+  max-width: none;
+  height: auto;
+  transform: translateY(-39%);
+}
+.luna { left: -1%; bottom: 34%; width: 12%; height: min(41%, 24vw); background: #f0def2; }
+.luna img {
+  position: absolute;
+  top: 8%;
+  left: 12%;
+  width: 78%;
+  height: auto;
+  border-radius: 11% / 5%;
+}
+.flower {
+  left: 6.5%;
+  bottom: 10%;
+  width: 12.5%;
+  height: 34%;
+  background: var(--dots) var(--pink);
+  background-size: 14px 14px;
+}
+.flower img { object-fit: contain; transform: rotate(-8deg) scale(.93); }
+.notes {
+  right: 17%;
+  top: 0;
+  width: 15%;
+  height: 16%;
+  background: #dceff1;
+  border-radius: 0 0 0 clamp(18px, 2vw, 38px);
+}
+.notes img { position: absolute; top: 0; left: 8%; width: 78%; height: auto; transform: translateY(-8%); }
+.pouch { right: 6.5%; top: -6%; width: 13%; height: 33%; }
+.pouch img { object-position: 50% 48%; }
+.progress { right: 14%; bottom: -10%; width: 18%; height: 41%; background: #bfe3d8; }
+.progress img {
+  position: absolute;
+  top: 9%;
+  left: 10%;
+  width: 80%;
+  height: auto;
+  box-shadow: 1px 6px 18px #005b5440;
+  border-radius: 9% / 4%;
+}
+
+.pin-copy { text-align: center; position: relative; width: min(60%, 960px); }
+.pin-copy .hand { font-size: clamp(24px, 2.3vw, 40px); }
+.pin-copy h1 {
+  margin: 8px auto 24px;
+  font-size: clamp(40px, 5.4vw, 100px);
+  line-height: 1.14;
+  letter-spacing: -.038em;
+}
+.pin-copy h1 em { font-weight: 600; margin-left: .045em; }
+.pin-copy .intro {
+  font-size: clamp(17px, 1.38vw, 23px);
+  line-height: 1.5;
+  width: min(92%, 28em);
+  margin-inline: auto;
+  text-wrap: balance;
+}
+.pin-copy a {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-top: 26px;
+  border-radius: 50%;
+}
+.pin-copy a:hover { background: var(--pink); }
+
+@media (max-width: 960px) {
+  .pinboard { min-height: clamp(570px, calc(100svh - 88px), 790px); }
+  .pin-copy { width: 65%; }
+  .pin-copy h1 { font-size: 6.1vw; }
+  .floor-plan { width: 18%; height: 18vw; }
+  .pouch { width: 17%; right: 4%; }
+  .notes { right: 18%; width: 19%; }
+  .luna { width: 16%; height: min(41%, 32vw); }
+  .flower { left: 3%; width: 15%; height: 28%; bottom: 12%; }
+  .progress { width: 23%; height: 35%; right: 7%; }
+}
+@media (max-width: 810px) {
+  .pinboard { min-height: clamp(560px, calc(100svh - 136px), 800px); }
+}
+@media (max-width: 680px) {
+  .pinboard { padding-block: 152px 158px; }
+  .pins { top: 14px; }
+  .pin-copy { width: 92%; }
+  .pin-copy h1 { font-size: min(8.9vw, 53px); margin: 5px 0 16px; }
+  .pin-copy .hand { font-size: clamp(20px, 5.6vw, 26px); }
+  .pin-copy .intro { font-size: 16px; max-width: 22em; }
+  .pin-copy a { margin-top: 12px; }
+  .pin-copy a svg { width: 22px; }
+  .floor-plan { width: 30%; left: 4%; height: min(21%, 30vw); }
+  .pouch { width: 25%; height: 25%; right: 2%; }
+  .notes { top: -14px; width: 31%; right: 22%; height: 14%; }
+  .luna { bottom: -2%; height: 28%; width: 23%; left: -2%; }
+  .flower { left: 16%; bottom: -3%; width: 26%; height: 21%; }
+  .progress { width: 34%; right: 6%; bottom: -7%; height: 31%; }
+}

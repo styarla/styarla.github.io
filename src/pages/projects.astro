@@ -5,12 +5,39 @@ import { projects } from '../data/projects';
 import '../styles/archive.css';
 ---
 <Site page="work" title="Work" description="Browse case studies in UX research, product design and AI strategy.">
-  <div class="wrap page-intro">
-    <p class="hand">on my pinboard</p>
-    <h1>The project archive</h1>
-    <p class="intro">A few questions I’ve followed from the first conversation to the last round of sketches. Open a case study to see what changed along the way.</p>
-  </div>
-  <div class="archive">
+  <section class="pinboard" aria-labelledby="archive-title">
+    <div class="pins" aria-hidden="true">
+      <div class="pin floor-plan">
+        <img src="/assets/issho/home-floor-plan.webp" width="724" height="1396" alt="" />
+      </div>
+      <div class="pin luna">
+        <img src="/assets/mastery/luna/app_home.webp" width="780" height="1688" alt="" />
+      </div>
+      <div class="pin flower">
+        <img src="/assets/mastery/luna/mascot.webp" width="627" height="627" alt="" />
+      </div>
+      <div class="pin notes">
+        <img src="/assets/study-buddy-app/digital-prototype.webp" width="378" height="776" alt="" />
+      </div>
+      <div class="pin pouch">
+        <img src="/assets/mastery/luna/pouch-540.webp" width="540" height="720" alt="" />
+      </div>
+      <div class="pin progress">
+        <img src="/assets/bloom/week.webp" width="584" height="1265" alt="" />
+      </div>
+    </div>
+    <div class="pin-copy">
+      <p class="hand">on my pinboard</p>
+      <h1 id="archive-title">The project <em>archive</em></h1>
+      <p class="intro">Six case studies, from the first conversation to the little details that shaped each design.</p>
+      <a href="#projects" aria-label="Browse the case studies">
+        <svg width="28" height="36" viewBox="0 0 28 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
+          <path d="M14 3c0 9 1 18 0 29M4 22l10 10 10-10" />
+        </svg>
+      </a>
+    </div>
+  </section>
+  <div class="archive" id="projects">
     <div class="work-grid wrap">
       {projects.map(project => <ProjectCard project={project} />)}
     </div>
