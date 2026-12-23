@@ -88,3 +88,6 @@
   .prints { padding-block: 32px; }
   .print .hand { font-size: clamp(13px, 4vw, 17px); }
 }
+
+.bio-lead { font: 500 clamp(20px, 1.65vw, 23px)/1.5 var(--serif); }
+.postcard p + p { margin-top: 14px; }

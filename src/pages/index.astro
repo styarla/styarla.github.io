@@ -1,13 +1,13 @@
 ---
 import Site from '../layouts/Site.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { projects } from '../data/projects';
+import { featuredProjects } from '../data/projects';
 import DeskHero from '../components/DeskHero.astro';
 import CrochetCrew from '../components/CrochetCrew.astro';
 import Doodle from '../components/Doodle.astro';
 import '../styles/home.css';
 ---
-<Site page="home" title={"UX research & AI strategy"} description="Meet Shrina Tyarla, a UX researcher who studies how people use technology through interviews, data and prototypes.">
+<Site page="home" title="UX research, design engineering & product building" description="Shrina Tyarla is a UX researcher and product builder who designs interactions and codes prototypes. Explore her work in healthcare and everyday life.">
   <DeskHero />
 
   <section id="work">
@@ -17,7 +17,7 @@ import '../styles/home.css';
         <a class="text-link" href="/projects.html">All projects</a>
       </div>
       <div class="work-grid">
-        {projects.filter(project => project.featured).map(project => <ProjectCard project={project} featured />)}
+        {featuredProjects.map(project => <ProjectCard project={project} featured />)}
       </div>
     </div>
   </section>
@@ -25,9 +25,9 @@ import '../styles/home.css';
   <section id="about" class="gingham">
     <div class="wrap about-sheet">
       <div>
-        <h2 class="hand">behind the magnifying glass</h2>
-        <p>I’m Shrina Tyarla. I study how people think technology works, especially when there’s AI involved. When do they trust a suggestion? What do they double-check? What do they ignore?</p>
-        <p>I listen in interviews, look for patterns in survey responses, then build something people can try. My favorite part is watching someone use a prototype in a way I didn’t expect.</p>
+        <h2 class="hand">hi, I’m Shrina</h2>
+        <p>I’m a UX researcher and product builder with a background in computer science. I’m drawn to the messy human stuff, like the little workarounds people barely notice anymore.</p>
+        <p>I ask people to walk me through the last time they got stuck. Then I make something they can try. Usually I reach for Figma or React. For Luna, I reached for a crochet hook.</p>
         <a class="text-link" href="/about.html">More about me</a>
       </div>
       <figure class="polaroid">
@@ -41,7 +41,7 @@ import '../styles/home.css';
     <div class="postcard">
       <div>
         <h2 class="hand">send me a postcard</h2>
-        <p>I’m open to full-time UX research roles, AI strategy consulting, and select design projects.</p>
+        <p>I’m looking for full-time roles as a UX researcher, design engineer, or product builder. What’s your team working on?</p>
         <div class="actions">
           <a class="button" href="/contact.html">Get in touch</a>
           <a class="text-link" href="/contact.html#resumes">View résumés</a>

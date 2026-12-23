@@ -8,7 +8,6 @@ export interface Project {
   description: string;
   mascot: DoodleProps['name'];
   href?: string;
-  featured?: boolean;
 }
 
 // This order also defines the next case study at the end of each page.
@@ -20,7 +19,6 @@ export const portfolio = {
     description: "What if support met people in the middle of a painful day?",
     mascot: "luna",
     href: "/mastery-project.html",
-    featured: true,
   },
   baby: {
     name: "Baby2Home",
@@ -29,7 +27,6 @@ export const portfolio = {
     description: "How might care managers keep track of 200+ families without losing sight of one?",
     mascot: "baby",
     href: "/ai-dashboard-for-b2h.html",
-    featured: true,
   },
   bloom: {
     name: "Bloom",
@@ -55,7 +52,6 @@ export const portfolio = {
     mascot: "buddy",
     shortName: "CBIT Study Buddy",
     href: "/peer-study-app.html",
-    featured: true,
   },
   dearborn: {
     name: "City of Dearborn",
@@ -76,3 +72,24 @@ export const portfolio = {
 } satisfies Record<string, Project>;
 
 export const projects: Project[] = Object.values(portfolio);
+
+// The homepage highlights specific contributions. The archive keeps its own order and copy.
+export const featuredProjects: Project[] = [
+  {
+    ...portfolio.baby,
+    tag: "UX research",
+    title: "Baby2Home",
+    description: "I interviewed care managers about how they decide which family to call next and when they’d trust an AI suggestion.",
+  },
+  {
+    ...portfolio.luna,
+    tag: "Design engineering",
+    title: "Luna, a period care kit",
+    description: "I connected a crocheted pouch to a mobile web prototype with an NFC tag. Tap the pouch with a phone to see what needs restocking.",
+  },
+  {
+    ...portfolio.issho,
+    tag: "Product building",
+    description: "I wrote the product requirements and built a prototype where two people in different time zones can plan a movie night together.",
+  },
+];
