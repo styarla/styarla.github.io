@@ -12,6 +12,14 @@ export interface Project {
 
 // This order also defines the next case study at the end of each page.
 export const portfolio = {
+  projectBuddy: {
+    name: "Project Buddy",
+    title: "Project Buddy",
+    tag: "AI building · UX research",
+    description: "What could help someone pause when they notice they’re picking at their skin?",
+    mascot: "moss",
+    href: "/project-buddy.html",
+  },
   luna: {
     name: "Luna",
     title: "Period Pain Support System",

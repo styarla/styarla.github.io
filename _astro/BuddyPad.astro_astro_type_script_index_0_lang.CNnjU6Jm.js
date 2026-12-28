@@ -1,0 +1,1 @@
+for(let e of document.querySelectorAll(`.bubbles button`))e.addEventListener(`click`,()=>{let t=matchMedia(`(prefers-reduced-motion: reduce)`).matches?{opacity:.32}:{transform:`scale(.25)`,opacity:.28};e.getAnimations().forEach(e=>e.cancel()),e.animate([{},{...t,offset:.08},{...t,offset:.36},{}],{duration:1200,easing:`ease-out`})});

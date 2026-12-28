@@ -10,9 +10,21 @@ const pages = new Map(readdirSync(dist)
 test('GitHub Pages keeps the custom domain and all existing entry points', () => {
   assert.equal(readFileSync(new URL('CNAME', dist), 'utf8').trim(), 'shrinatyarla.com');
   for (const slug of ['index', 'projects', 'about', 'contact', '404', 'mastery-project',
-    'ai-dashboard-for-b2h', 'issho', 'bloom', 'peer-study-app', 'dearborn-project']) {
+    'ai-dashboard-for-b2h', 'issho', 'bloom', 'project-buddy', 'peer-study-app', 'dearborn-project']) {
     assert.ok(pages.has(slug + '.html'), 'Missing page ' + slug);
   }
+});
+
+test('Project Buddy has its own case study, app link and next project', () => {
+  for (const page of ['projects.html', 'about.html']) {
+    assert.match(pages.get(page), /href="\/project-buddy\.html"/);
+  }
+  const study = pages.get('project-buddy.html');
+  const screens = Array.from(study.matchAll(/<a class="screen-frame" href="([^"]+)"/g), match => match[1]);
+  assert.equal(new Set(screens).size, 11);
+  assert.match(study, /href="https:\/\/projectbuddyy\.lovable\.app\/"/);
+  assert.match(study, /href="\/mastery-project\.html"/);
+  assert.match(pages.get('projects.html'), /href="\/peer-study-app\.html"/);
 });
 
 test('Bloom is reachable from Work and links to the Figma prototype', () => {

@@ -1,0 +1,235 @@
+---
+import { Image } from 'astro:assets';
+import CaseStudy from '../layouts/CaseStudy.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import BuddyScreen from '../components/BuddyScreen.astro';
+import BuddyPad from '../components/BuddyPad.astro';
+import sanctuary from '../assets/project-buddy/01-sanctuary.png';
+import tools from '../assets/project-buddy/02-tools.png';
+import journal from '../assets/project-buddy/03-reflections.png';
+import settings from '../assets/project-buddy/04-settings.png';
+import notice from '../assets/project-buddy/05-pause-notice.png';
+import feel from '../assets/project-buddy/06-pause-feel.png';
+import suggestion from '../assets/project-buddy/07-pause-suggestion.png';
+import breathing from '../assets/project-buddy/08-breathing.png';
+import texture from '../assets/project-buddy/09-texture-pad.png';
+import watercolor from '../assets/project-buddy/10-watercolor-wash.png';
+import meadow from '../assets/project-buddy/11-healing-meadow.png';
+import { portfolio } from '../data/projects';
+
+const prototype = 'https://projectbuddyy.lovable.app/';
+---
+<CaseStudy
+  project={portfolio.projectBuddy}
+  question="What do your hands need right now?"
+  intro="You’re a few pages into a book when you realize you’ve been picking at your cuticles. I built Project Buddy for the moment you look up from the page."
+  disciplines="AI building · UX research · Lovable SheBuilds Season 4"
+  metadata={{
+    "My role": "UX researcher and application developer",
+    "Timeline": "November 2026",
+    "Research": "Market research and unmoderated usability testing",
+    "Build": "Lovable, React and Three.js",
+  }}
+>
+  <Image slot="cover" src={sanctuary} class="buddy-cover" alt="Buddy welcomes the visitor to the Sanctuary and offers a moment to pause."
+    width={585} widths={[585, 1170]} sizes="(max-width: 740px) 60vw, 280px"
+    format="webp" quality={90} loading="eager" fetchpriority="high" />
+  <Fragment slot="summary">
+    <p>For Lovable’s SheBuilds Season 4 hackathon, I designed and built a mobile web companion for people who experience compulsive skin picking. A three-person usability test exposed a desktop layout problem and led me to rebuild one of the sensory tools.</p>
+    <p>My first concept put Buddy next to your hand through the phone camera. In the version I built, you decide when to invite Buddy in. You can go straight to an activity, skip every question and leave whenever you like.</p>
+    <p><a class="button" href={prototype}>Try Project Buddy <span aria-hidden="true">↗</span></a></p>
+  </Fragment>
+
+  <section class="case-section">
+    <SectionTitle icon="notes" number="01">The moment before the log entry</SectionTitle>
+    <p class="case-p">
+      I started by reading about skin picking online and comparing existing support apps.
+      Some people notice an urge building. Others only realize they’ve been picking when they look
+      down at their hands. Those two moments call for different kinds of support.
+    </p>
+    <p class="case-p">
+      Many of the tools I found emphasized logging or structured exercises. A log can help someone
+      look back at a pattern. What can they do while their fingers are still searching for a rough edge?
+    </p>
+    <p class="case-p">
+      I used three everyday situations to decide what Buddy should offer.
+    </p>
+    <ul class="rigor-list">
+      <li><strong>Someone notices halfway through a lecture.</strong> Quiet mode and favorite tools put a familiar activity within reach without drawing attention.</li>
+      <li><strong>Someone feels restless but can’t say why.</strong> They can start with where they feel tension and leave the emotion question blank.</li>
+      <li><strong>Someone wants to understand what happened later.</strong> The journal lets them connect a feeling, a situation and a tool they tried, even if they still picked.</li>
+    </ul>
+  </section>
+
+  <section class="case-section">
+    <SectionTitle icon="make" number="02">Who starts the check-in?</SectionTitle>
+    <p class="case-p">
+      My original brief proposed an augmented reality companion that could sit beside a hand.
+      I liked the idea of Buddy showing up just when someone needed company. But a camera can locate
+      a finger without knowing whether someone is picking at a cuticle, turning a page or adjusting a ring.
+    </p>
+    <p class="case-p">
+      I used Lovable’s AI builder to prototype a camera-free path from the home screen to a coping activity.
+      I split the flow in two. People who want help choosing can ask Buddy. People who know
+      what they need can go straight to their favorite tool.
+    </p>
+    <div class="screen-gallery three-up" tabindex="0" role="group" aria-label="Buddy’s home screen, tools and settings">
+      <BuddyScreen src={sanctuary} title="Start in the Sanctuary"
+        alt="Buddy sits by a garden door above a pause button and two favorite tools.">
+        A single tap starts a check-in. Favorite activities sit just below it.
+      </BuddyScreen>
+      <BuddyScreen src={tools} title="Go straight to a tool"
+        alt="The Coping Sanctuary lists breathing, touch, watercolor and grounding activities with heart buttons.">
+        Tap a heart to keep a familiar tool close the next time you visit.
+      </BuddyScreen>
+      <BuddyScreen src={settings} title="Make Buddy yours"
+        alt="Companion settings with a name field, six color options and a choice of accessories.">
+        Choose a name, a color and even a little clover sprout.
+      </BuddyScreen>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <SectionTitle icon="pencil" number="03">From a feeling to a choice</SectionTitle>
+    <p class="case-p">
+      I wrote the check-in around sensations. In this example, someone notices their cuticles
+      and describes the urge as a whisper. Buddy suggests a textured surface and keeps breathing
+      and resting available. They can also return to the home screen without starting anything.
+    </p>
+    <div class="screen-gallery three-up" tabindex="0" role="group" aria-label="The three steps of a meadow pause">
+      <BuddyScreen src={notice} title="1. Notice"
+        alt="Pause and Notice with Cuticles selected and a Skip to tools link.">
+        Start with a physical sensation, or skip straight to the tools.
+      </BuddyScreen>
+      <BuddyScreen src={feel} title="2. Describe the urge"
+        alt="Whispering is selected on a five-point scale. All four optional feelings are blank.">
+        The scale runs from a whisper to “Very loud.” Naming a feeling is optional.
+      </BuddyScreen>
+      <BuddyScreen src={suggestion} title="3. Choose an activity"
+        alt="Buddy suggests touch and also offers breathing, rest and a way back to the Sanctuary.">
+        The app explains the suggestion and says the answers stay on the phone during the check-in.
+      </BuddyScreen>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <SectionTitle icon="make" number="04">Something for busy fingers</SectionTitle>
+    <p class="case-p">
+      I built the sensory interactions with React and Three.js. In Watercolor Wash, a finger leaves
+      a trail of color that fades. In Soft Bubbles, a tap makes a bubble shrink and grow back.
+      I wanted someone to be able to repeat one small movement for as long as it felt useful.
+    </p>
+    <div class="screen-gallery three-up" tabindex="0" role="group" aria-label="Sensory activities in Project Buddy">
+      <BuddyScreen src={watercolor} title="Watercolor Wash"
+        alt="Three soft trails of green and blue pigment on the Watercolor Wash canvas.">
+        Trace a line and watch it fade.
+      </BuddyScreen>
+      <BuddyScreen src={texture} title="Texture Pad"
+        alt="Soft Bubbles selected above a grid of gold bubbles, with River Pebble and Moss also available.">
+        Try a different texture or keep pressing the same spot.
+      </BuddyScreen>
+      <BuddyScreen src={breathing} title="Stream Breathing"
+        alt="A breathing circle counts down from four with one minute selected.">
+        For a little more structure, set a timer for 30 seconds, one minute or three.
+      </BuddyScreen>
+    </div>
+    <BuddyPad />
+  </section>
+
+  <section class="case-section">
+    <SectionTitle icon="ribbon" number="05">What happens after a missed day?</SectionTitle>
+    <p class="case-p">
+      If someone takes a week away, I want them to come back to a familiar place.
+      In the Healing Meadow, wildflowers accumulate as someone spends time caring for themselves.
+      Seven flowers are still there a week later. Buddy doesn’t wilt.
+    </p>
+    <div class="screen-gallery" tabindex="0" role="group" aria-label="Progress in the Healing Meadow and Pattern Journal">
+      <BuddyScreen src={meadow} title="Healing Meadow"
+        alt="Buddy rests under a willow in a meadow with seven wildflowers and four resting spots.">
+        Pick a place to rest. The flowers you’ve grown stay with you.
+      </BuddyScreen>
+      <BuddyScreen src={journal} title="Pattern Journal"
+        alt="A two-week mood history with seven entries and a sample note about trying the moss pad while reading.">
+        Weather icons show how each day felt. Notes stay on the device.
+      </BuddyScreen>
+    </div>
+    <blockquote class="pull-quote">
+      “Feelings ebb and flow like weather. There is no score to keep, only noticing.”
+      <cite>Copy from the Pattern Journal</cite>
+    </blockquote>
+    <p class="case-p">
+      The journal jumps from December 19 to December 21. An empty day tells me nothing about how
+      someone felt, so I only show the days they chose to record.
+    </p>
+  </section>
+
+  <section class="case-section">
+    <SectionTitle icon="test" number="06">Why I rebuilt Watercolor Wash</SectionTitle>
+    <p class="case-p">
+      I ran an unmoderated usability test with three people from the SheBuilds community.
+      They tried the tools on their own. Two issues stood out in their feedback.
+    </p>
+    <div class="solution-grid">
+      <div class="solution-card">
+        <h3>The desktop layout</h3>
+        <p>I designed Buddy around a phone in someone’s hand. On desktop, the site didn’t adapt
+          to the wider screen. I’d check the layout at laptop and monitor widths and try each
+          activity with a mouse and trackpad.</p>
+      </div>
+      <div class="solution-card">
+        <h3>The first watercolor build</h3>
+        <p>Watercolor Wash didn’t work in the first version, so I rebuilt it. The whole point
+          of the tool is the connection between moving a finger and seeing a soft trail of color
+          appear, then fade.</p>
+      </div>
+    </div>
+    <p class="case-p">
+      In a follow-up test, I’d watch someone make their first stroke without instructions.
+      Can they start a mark, lift their finger and start another one? I’d repeat the task with
+      a pointer on desktop.
+    </p>
+  </section>
+
+  <section class="case-section">
+    <SectionTitle icon="interview" number="07">Does Buddy earn a place on the screen?</SectionTitle>
+    <p class="case-p">
+      My next study would separate the value of having something to do with your hands from
+      the experience of having a little companion there with you.
+    </p>
+    <div class="solution-grid">
+      <div class="solution-card">
+        <h3>Next · 8–10 interviews</h3>
+        <p>I’d ask people to walk me through a moment they felt comfortable sharing. When did they notice their hands? Would reaching for a phone have helped or interrupted what they were doing?</p>
+      </div>
+      <div class="solution-card">
+        <h3>Then · 5–8 usability sessions</h3>
+        <p>I’d compare the same check-in with Buddy and with a plain menu. I’d watch how people find a tool, skip questions and exit, then ask what they think the app saved.</p>
+      </div>
+    </div>
+    <p class="case-p">
+      I’d pay particular attention to anyone who feels watched or responsible for keeping Buddy happy.
+      If the character adds pressure, I’d make the plain menu available from the start.
+      A useful visit might take thirty seconds and end with someone going back to their book.
+    </p>
+    <p class="case-p"><a class="button" href={prototype}>Explore the prototype <span aria-hidden="true">↗</span></a></p>
+  </section>
+</CaseStudy>
+
+<style>
+  :global(.cover.moss) { background: #e7dfef; }
+  :global(.cover.moss) img.buddy-cover {
+    width: auto;
+    aspect-ratio: 9 / 10;
+    height: 90%;
+    clip-path: none;
+    border-radius: 14px 14px 0 0;
+    box-shadow: 0 0 0 1px #47305512, 0 3px 12px #47305514;
+  }
+  .screen-gallery :global(.screen-frame) {
+    border-radius: 16px;
+    box-shadow: 0 0 0 1px #4730551c, 0 4px 10px #4730550c;
+  }
+  @media (max-width: 740px) {
+    .screen-gallery { padding: 4px 4px 16px; scroll-padding-inline: 4px; }
+  }
+</style>

@@ -1,0 +1,17 @@
+---
+import { getImage } from 'astro:assets';
+import GalleryImage from './GalleryImage.astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  title: string;
+}
+const { src, alt, title } = Astro.props;
+const image = await getImage({ src, widths: [585, src.width], format: 'webp', quality: 90 });
+---
+<GalleryImage src={image.src} width={src.width} height={src.height} alt={alt}
+  srcset={image.srcSet.attribute} sizes="(max-width: 740px) 70vw, 318px">
+  <strong>{title}</strong>
+  <slot />
+</GalleryImage>

@@ -1,0 +1,54 @@
+<figure class="pad">
+  <figcaption>
+    <strong>Soft Bubbles</strong>
+    Try a small version of the texture pad. Press any bubble and watch it grow back.
+  </figcaption>
+  <div class="bubbles">
+    {Array.from({length: 15}, (_, index) => (
+      <button type="button" aria-label={`Press bubble ${index + 1}`}></button>
+    ))}
+  </div>
+</figure>
+
+<script>
+  for (const bubble of document.querySelectorAll<HTMLButtonElement>('.bubbles button')) {
+    bubble.addEventListener('click', () => {
+      const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const pressed = quiet ? { opacity: .32 } : { transform: 'scale(.25)', opacity: .28 };
+      bubble.getAnimations().forEach(animation => animation.cancel());
+      bubble.animate([{}, { ...pressed, offset: .08 }, { ...pressed, offset: .36 }, {}],
+        { duration: 1200, easing: 'ease-out' });
+    });
+  }
+</script>
+
+<style>
+  .pad {
+    max-width: 740px;
+    margin-inline: auto;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding: clamp(14px, 4vw, 36px);
+    background: #eee9f5;
+    border-radius: 18px;
+    color: #504260;
+  }
+  figcaption { max-width: 250px; }
+  strong { display: block; font: 700 25px/1.4 var(--serif); margin-bottom: 12px; }
+  .bubbles { width: min(100%, 312px); display: grid; grid-template-columns: repeat(5, 1fr); }
+  button {
+    cursor: pointer;
+    background: radial-gradient(circle at 33% 32%, #f8e5bc 0 14%, #deaa49 16% 100%) center/cover no-repeat;
+    background-clip: content-box;
+    padding: 0;
+    aspect-ratio: 1;
+    border: 5px solid transparent;
+    border-radius: 50%;
+    touch-action: manipulation;
+  }
+  button:focus-visible { outline-offset: 0; }
+  button:hover { filter: brightness(1.05); }
+</style>
