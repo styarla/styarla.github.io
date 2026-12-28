@@ -77,3 +77,22 @@ for (const [name, markup] of pages) {
     }
   });
 }
+
+test('The postcard collects a message and reply details', () => {
+  const form = pages.get('contact.html').match(/<form\b[\s\S]*?<\/form>/)?.[0];
+  assert.ok(form);
+  assert.match(form, /<textarea[^>]*name="message"[^>]*required/);
+  assert.match(form, /<input[^>]*name="name"[^>]*required/);
+  assert.match(form, /<input[^>]*type="email"[^>]*name="email"[^>]*required/);
+  assert.match(form, /<button[^>]*type="submit"/);
+});
+
+test('Home, About and Contact share the single PDF résumé', () => {
+  for (const page of ['index.html', 'about.html', 'contact.html']) {
+    const html = pages.get(page);
+    assert.equal(html.match(/href="\/assets\/ShrinaTyarla_Resume\.pdf"/g)?.length, 1, page);
+    assert.doesNotMatch(html, /résumés|\.docx/i);
+  }
+  const resumes = readdirSync(new URL('assets/', dist)).filter(file => file.startsWith('ShrinaTyarla_Resume'));
+  assert.deepEqual(resumes, ['ShrinaTyarla_Resume.pdf']);
+});

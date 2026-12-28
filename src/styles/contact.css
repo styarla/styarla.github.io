@@ -1,11 +1,131 @@
-.awning { margin-top: 25px; }
-.postcard { width: var(--wrap); max-width: 970px; }
-.postcard h1 { margin-bottom: 18px; }
-#resumes { padding: 60px 0; }
-.resume-grid { grid-template-columns: 1fr 1fr; margin-top: 36px; }
-.resume-grid article { padding: clamp(24px,3vw,40px); }
-.resume-grid .doodle { width: 68px; height: 60px; }
-.resume-grid h3 { margin-top: 16px; }
-@media (max-width: 640px) {
-  .resume-grid { grid-template-columns: 1fr; }
+.mailroom {
+  --sky: #dbeefa;
+  --postal-ink: #49607a;
+  --rule-blue: #92a9bc;
+  --paper-shadow: 1px 2px 3px #23375021, 3px 12px 26px -8px #24446145;
+  background: var(--sky);
+  padding: clamp(36px, 4vw, 64px) 0 32px;
+}
+.mail-heading { text-align: center; margin: 0 auto; width: var(--wrap); }
+.mail-heading h1 { font-size: clamp(32px, 4vw, 54px); letter-spacing: -.025em; }
+.mail-heading p { margin: 12px auto 0; text-wrap: balance; }
+.mail-pair {
+  display: grid;
+  grid-template-columns: 48% 52%;
+  align-items: center;
+  width: min(87%, 1110px);
+  margin: clamp(42px, 4.4vw, 68px) auto;
+}
+.mail-front {
+  position: relative;
+  width: 106%;
+  padding: clamp(7px, .8vw, 12px);
+  background: var(--panel);
+  box-shadow: var(--paper-shadow);
+  transform: rotate(-5deg);
+  z-index: 1;
+}
+.mail-front img { display: block; width: 100%; }
+.mail-back {
+  position: relative;
+  padding: 32px 8% 38px 15%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  isolation: isolate;
+}
+.mail-back::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--panel) 0 0) padding-box,
+    repeating-linear-gradient(135deg, #bb4b61 0 16px, var(--panel) 16px 32px, #547ba0 32px 48px, var(--panel) 48px 64px) border-box;
+  border: 7px solid transparent;
+  box-shadow: var(--paper-shadow);
+  transform: rotate(1.5deg);
+  z-index: -1;
+}
+.salutation { display: flex; align-items: center; justify-content: space-between; }
+.salutation .hand { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.2; }
+.postage { position: relative; }
+.postage .stamp { margin: 0; width: 72px; height: 82px; padding: 11px; }
+.postage > svg {
+  width: 103px;
+  position: absolute;
+  top: 15px;
+  right: 48px;
+  color: var(--postal-ink);
+  opacity: .8;
+  transform: rotate(-10deg);
+}
+.mail-back label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.mail-back input, .mail-back textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  font: 500 17px/36px var(--sans);
+  color: var(--ink);
+  background: transparent;
+  padding: 0 4px;
+}
+.mail-back input { flex: 1; height: 42px; border-bottom: 1px solid var(--rule-blue); }
+.mail-back textarea {
+  resize: vertical;
+  min-height: 108px;
+  background: repeating-linear-gradient(transparent 0 35px, var(--rule-blue) 35px 36px) local;
+}
+.mail-back textarea::placeholder { color: #67504b; opacity: 1; }
+.mail-back :is(input, textarea):focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.send-row { margin-top: 10px; display: flex; align-items: center; gap: 16px; }
+.send-row .button { cursor: pointer; display: inline-flex; align-items: center; gap: 10px; flex: none; }
+.send-row p { font-size: 14px; line-height: 1.4; }
+.mail-links {
+  margin: auto;
+  width: var(--wrap);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px clamp(16px, 3vw, 48px);
+}
+.mail-links a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 700 16px/1.5 var(--sans); }
+.mail-links .doodle { width: 26px; height: 26px; }
+@media (max-width: 1030px) {
+  .mail-pair { width: 90%; grid-template-columns: 44% 56%; }
+  .mail-back { padding: 28px 7% 32px 13%; }
+  .postage > svg { width: 72px; right: 43px; }
+  .postage .stamp { width: 62px; height: 72px; }
+  .send-row .button { padding: 12px 17px; }
+}
+@media (max-width: 760px) {
+  .mail-pair { max-width: 500px; grid-template-columns: 100%; margin: 30px auto; }
+  .mail-front { width: 89%; margin: 0 auto -15px; transform: rotate(-4deg); }
+  .mail-back { padding: 47px 7% 30px; gap: 12px; }
+  .mail-back::before { transform: rotate(1deg); border-width: 5px; }
+  .mail-links { max-width: 415px; column-gap: 22px; }
+  .mail-links a:first-child, .mail-links a:last-child { justify-content: center; width: 100%; }
+}
+@media (max-width: 480px) {
+  .send-row { flex-direction: column; gap: 9px; text-align: center; }
+  .postage > svg { width: 65px; right: 36px; }
+  .postage .stamp { width: 52px; height: 62px; padding: 10px; }
+  .salutation .hand { font-size: clamp(21px, 6.2vw, 28px); }
+}
+.copy-draft {
+  cursor: pointer;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  font: 700 15px/1.5 var(--sans);
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
