@@ -27,6 +27,16 @@ test('Project Buddy has its own case study, app link and next project', () => {
   assert.match(pages.get('projects.html'), /href="\/peer-study-app\.html"/);
 });
 
+test('AI side quests groups Issho and Project Buddy once each on Work', () => {
+  const work = pages.get('projects.html');
+  assert.match(work, /href="#ai-side-quests"/);
+  const quests = work.match(/<section[^>]+aria-labelledby="ai-side-quests"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.match(quests, /<h2[^>]*>AI side quests<\/h2>/);
+  const links = html => Array.from(html.matchAll(/class="card-link" href="([^"]+)"/g), m => m[1]);
+  assert.deepEqual(links(quests).sort(), ['/issho.html', '/project-buddy.html']);
+  assert.equal(new Set(links(work)).size, links(work).length);
+});
+
 test('Bloom is reachable from Work and links to the Figma prototype', () => {
   assert.match(pages.get('projects.html'), /href="\/bloom\.html"/);
   assert.match(pages.get('bloom.html'), /href="https:\/\/www\.figma\.com\/make\/BRjZT6iXgeKXj9SKRisxZ0\//);

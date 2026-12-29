@@ -47,7 +47,7 @@ export const portfolio = {
   issho: {
     name: "Issho",
     title: "Issho, a home for two",
-    tag: "Interaction design",
+    tag: "AI building · Interaction design",
     description: "A virtual apartment for the small rituals we miss when we live far apart.",
     mascot: "issho",
     href: "/issho.html",

@@ -1,10 +1,13 @@
 ---
 import Site from '../layouts/Site.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { projects } from '../data/projects';
+import { portfolio, projects, type Project } from '../data/projects';
 import '../styles/archive.css';
+
+const sideQuests: Project[] = [portfolio.issho, portfolio.projectBuddy];
+const researchAndDesign = projects.filter(project => !sideQuests.includes(project));
 ---
-<Site page="work" title="Work" description="Browse case studies in UX research, product design and AI strategy.">
+<Site page="work" title="Work" description="Explore my UX research, product design and AI side quests.">
   <section class="pinboard" aria-labelledby="archive-title">
     <div class="pins" aria-hidden="true">
       <div class="pin floor-plan">
@@ -29,8 +32,8 @@ import '../styles/archive.css';
     <div class="pin-copy">
       <p class="hand">on my pinboard</p>
       <h1 id="archive-title">The project <em>archive</em></h1>
-      <p class="intro">Seven case studies, from the first research question to the little details that shaped each design.</p>
-      <a href="#projects" aria-label="Browse the case studies">
+      <p class="intro">Browse my research and design projects, or jump to my <a href="#ai-side-quests">AI side quests</a>.</p>
+      <a class="browse" href="#projects" aria-label="Browse the case studies">
         <svg width="28" height="36" viewBox="0 0 28 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
           <path d="M14 3c0 9 1 18 0 29M4 22l10 10 10-10" />
         </svg>
@@ -38,8 +41,17 @@ import '../styles/archive.css';
     </div>
   </section>
   <div class="archive" id="projects">
-    <div class="work-grid wrap">
-      {projects.map(project => <ProjectCard project={project} />)}
-    </div>
+    <section class="wrap" aria-labelledby="research-design">
+      <h2 class="hand" id="research-design">Research &amp; design</h2>
+      <div class="work-grid">
+        {researchAndDesign.map(project => <ProjectCard project={project} featured />)}
+      </div>
+    </section>
+    <section class="wrap" aria-labelledby="ai-side-quests">
+      <h2 class="hand" id="ai-side-quests">AI side quests</h2>
+      <div class="work-grid side-quests">
+        {sideQuests.map(project => <ProjectCard project={project} featured />)}
+      </div>
+    </section>
   </div>
 </Site>

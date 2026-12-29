@@ -1,6 +1,18 @@
 .archive .patch.moss { background: #ede6f4; }
-.archive .work-grid { padding: 70px 0 75px; }
-.archive { background: linear-gradient(#f5f1e0b8,#f5f1e0b8), var(--grid); background-size: auto, 24px 24px, 24px 24px; }
+.archive {
+  padding-block: 48px 75px;
+  background: linear-gradient(#f5f1e0b8,#f5f1e0b8), var(--grid);
+  background-size: auto, 24px 24px, 24px 24px;
+}
+.archive section + section { margin-top: clamp(56px, 6vw, 88px); }
+.archive h2 { text-align: center; margin-bottom: 38px; }
+@media (width > 960px) {
+  .side-quests {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: calc((200% - 30px) / 3);
+    margin-inline: auto;
+  }
+}
 .archive article:nth-child(3n+2)::before { background: var(--gingham) var(--panel); background-size: 14px 14px; }
 .archive article:nth-child(3n)::before { background: var(--dots) var(--pink); background-size: 10px 10px; }
 
@@ -89,7 +101,8 @@ body, .scroll-nav:not(.compact)::before { background-color: var(--panel); }
   margin-inline: auto;
   text-wrap: balance;
 }
-.pin-copy a {
+.pin-copy .intro a { white-space: nowrap; font-weight: 700; }
+.pin-copy .browse {
   display: inline-grid;
   place-items: center;
   width: 46px;
@@ -97,7 +110,7 @@ body, .scroll-nav:not(.compact)::before { background-color: var(--panel); }
   margin-top: 26px;
   border-radius: 50%;
 }
-.pin-copy a:hover { background: var(--pink); }
+.pin-copy .browse:hover { background: var(--pink); }
 
 @media (max-width: 960px) {
   .pinboard { min-height: clamp(570px, calc(100svh - 88px), 790px); }
@@ -120,8 +133,8 @@ body, .scroll-nav:not(.compact)::before { background-color: var(--panel); }
   .pin-copy h1 { font-size: min(8.9vw, 53px); margin: 5px 0 16px; }
   .pin-copy .hand { font-size: clamp(20px, 5.6vw, 26px); }
   .pin-copy .intro { font-size: 16px; max-width: 22em; }
-  .pin-copy a { margin-top: 12px; }
-  .pin-copy a svg { width: 22px; }
+  .pin-copy .browse { margin-top: 12px; }
+  .pin-copy .browse svg { width: 22px; }
   .pin.floor-plan { width: 30%; left: 4%; height: min(21%, 30vw); }
   .pin.pouch { width: 25%; height: 25%; right: 2%; }
   .pin.notes { top: -14px; width: 31%; right: 22%; height: 14%; }
